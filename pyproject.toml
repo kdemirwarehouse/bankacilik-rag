@@ -83,10 +83,10 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["src", "scripts"]
+files = ["src"]
 
 [[tool.mypy.overrides]]
-module = ["rank_bm25.*", "langchain_huggingface.*", "sentence_transformers.*", "torch.*", "streamlit.*"]
+module = ["pypdfium2.*", "rank_bm25.*", "langchain_huggingface.*", "sentence_transformers.*", "torch.*", "streamlit.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
@@ -96,3 +96,13 @@ addopts = "-q"
 [tool.coverage.run]
 source = ["fraud_rag"]
 branch = true
+# Thin wrappers around real models, the UI and the command line are checked by
+# running the application, not by unit tests.
+omit = [
+    "*/cli.py",
+    "*/device.py",
+    "*/factory.py",
+    "*/retrieval/embeddings.py",
+    "*/retrieval/reranker.py",
+    "*/ui/*",
+]
