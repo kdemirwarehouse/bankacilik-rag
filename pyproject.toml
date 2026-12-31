@@ -93,7 +93,8 @@ follow_imports = "skip"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q -m 'not models'"
+markers = ["models: needs the real models and a filled index"]
 
 [tool.coverage.run]
 source = ["fraud_rag"]
