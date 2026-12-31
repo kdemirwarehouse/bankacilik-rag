@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     sources_file: Path = Path("data/sources.yaml")
     raw_dir: Path = Path("data/raw")
     index_dir: Path = Path("data/index")
-    collection_name: str = "fraud_documents"
+    collection_prefix: str = "fraud"
 
     # Chunking, measured in characters
     chunk_size: int = Field(default=1200, ge=200, le=4000)
@@ -64,6 +64,12 @@ class Settings(BaseSettings):
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("chunk_overlap must be smaller than chunk_size")
         return self
+
+    @property
+    def collection_name(self) -> str:
+        """Vectors made with other settings must not be mixed, so they get their own collection."""
+        model = self.embedding_model.split("/")[-1].lower()
+        return f"{self.collection_prefix}_{model}_{self.chunk_size}_{self.chunk_overlap}"
 
 
 @lru_cache
