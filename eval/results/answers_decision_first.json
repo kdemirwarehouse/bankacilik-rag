@@ -1,0 +1,1921 @@
+[
+  {
+    "summary": {
+      "mode": "hybrid_rerank",
+      "chunk_size": 1200,
+      "answerable": 36,
+      "unanswerable": 14,
+      "correct_refusal": 1.0,
+      "wrong_refusal": 0.111,
+      "cites_evidence": 0.861,
+      "latency_p50_ms": 3006,
+      "latency_p95_ms": 7696
+    },
+    "details": [
+      {
+        "id": "t01",
+        "question": "Sosyal mühendisliğin temelinde ne yatar?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "no_valid_citation",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 14002.7
+      },
+      {
+        "id": "t02",
+        "question": "Türkiye'de sosyal mühendislikle yapılan ilk dolandırıcılık türü neydi ve hangi yıllarda ortaya çıktı?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Türkiye'de sosyal mühendislikle yapılan ilk dolandırıcılık türü kontör/TL yükleme dolandırıcılığıydı ve 2007 yılında ortaya çıktı. [1][2]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.32-33",
+          "tbb-fraud-guide-2022 p.32"
+        ],
+        "latency_ms": 3328.0
+      },
+      {
+        "id": "t03",
+        "question": "Dolandırıcılar kendilerini polis ya da jandarma olarak tanıtıp insanları nasıl korkutuyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Dolandırıcılar, kendilerini polis memuru veya jandarma olarak tanıtan kişiler, müşterilerin dikkatini çekerek bilgilerini ele geçirmeyi hedeflerler. [1][2][3][4]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.32-33",
+          "tbb-fraud-guide-2022 p.35",
+          "tbb-fraud-guide-2022 p.37-38",
+          "tbb-fraud-guide-2022 p.32"
+        ],
+        "latency_ms": 3091.7
+      },
+      {
+        "id": "t04",
+        "question": "Telefonla ikna saldırılarından korunmanın en etkili yolu nedir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Banka, resmî kurum, emniyet güçleri adına sizi arayan kişilerle kişisel bilgilerinizi paylaşmayınız/telefonda bu bilgileri tuşlamayınız. [1]\nÜcret iadesi, yanlışlıkla gelen paranın iadesi, işlem iptali, terör örgütü üyeliği gibi bahanelerle, banka, resmî kurum, emniyet güçleri adına sizi arayan kişiler ile kişisel bilgilerinizi paylaşmayınız. [1]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.34"
+        ],
+        "latency_ms": 4862.0
+      },
+      {
+        "id": "t05",
+        "question": "Şifremi sahte bir banka sitesine girdiğimi fark ettim, ilk olarak ne yapmalıyım?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Şifrenizi sahte bir siteye girdiğinizi farketmeniz durumunda vakit kaybetmeden şifrenizi değiştiriniz. [1]\nSahte bir siteye yönlendirildiğinizde, bankanızı arayarak hesaplarınızı kontrol etmeniz önemlidir. [1]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.28-29"
+        ],
+        "latency_ms": 4578.8
+      },
+      {
+        "id": "t06",
+        "question": "Telefonuma zararlı yazılım bulaştıysa hangi adımları izlemeliyim?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Telefonunuzu kapatabilirsiniz. [1][2][3]\nSIM kartını çıkartabilirsiniz. [1]\nYetkili bir servise başvurabilir veya fabrika ayarlarına döndürebilirsiniz. [1]\nMobil cihazınızın internet erişimini engelleyebilirsiniz. [1]\nKullanılan uygulamaların erişim izinlerini kontrol edebilirsiniz. [4]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.14-15",
+          "tbb-fraud-guide-2022 p.18-19",
+          "tbb-fraud-guide-2022 p.16",
+          "tbb-fraud-guide-2022 p.14"
+        ],
+        "latency_ms": 5236.4
+      },
+      {
+        "id": "t07",
+        "question": "Cep telefonunda zararlı yazılım olduğunu gösteren belirtiler nelerdir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Telefon veya tabletinizde herhangi bir nedeni olmadan aniden yavaşlama, donma, ya da aşırı ısınma. [1]\nİndirilen uygulamanın kullanım amacı dışında çok sayıda izin istemesi. [1]\nİşlem yapılmamasına rağmen pilde hızlı azalma. [1]\nKullanılan uygulamaların ya da uygulama sekmelerinin istem dışı kapanması. [1]\nSMS bildirimlerinin gelen kutusunda görüntülenememesi. [1]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.14-15"
+        ],
+        "latency_ms": 5065.9
+      },
+      {
+        "id": "t08",
+        "question": "Arkadaşımın sosyal medya hesabından benden para istendi, ne yapmalıyım?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Sosyal medya üzerinden gelen talepler dikkate alınmamalı, mutlaka ilgili kişi ile farklı bir kanaldan iletişime geçilerek bu talebi kendisinin yapıp yapmadığı sorgulanmalıdır. [1]\nSosyal medya hesapları ele geçirilen kişi ise en kısa sürede sosyal medya hesabını geri alarak şifrelerini güncellemesi yönünde bilgilendirilmelidir. [1]\nPara veya bilgi taleplerine itibar etmeden, güvenilir bir kanal üzerinden doğrulama yapmalısınız. [4]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.33-34",
+          "guvenliweb-internet-fraud p.None"
+        ],
+        "latency_ms": 5936.0
+      },
+      {
+        "id": "t09",
+        "question": "Dolandırıcılar ele geçirdikleri hesaptan parayı çekmek için üçüncü kişileri nasıl buluyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": false,
+        "answer": "Ele geçirilen hesaptan paranın çekilmesi aşamasında, daha az şüphe çekebilecek üçüncü kişiler kullanılır. [2]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.25-26"
+        ],
+        "latency_ms": 2668.5
+      },
+      {
+        "id": "t10",
+        "question": "Bir web sitesinde kilit simgesi yani SSL sertifikası olması sitenin güvenli olduğu anlamına gelir mi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "SSL sertifikasının görsel olarak olması durumunda bile, sertifikanın kimin ismine verildiği ve o an hangi sitenin içinde olduğunuzu karşılaştırınız. SSL tek başına web sitesinin tamamen güvenliği olduğu anlamına gelmez. [1]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.27"
+        ],
+        "latency_ms": 3491.9
+      },
+      {
+        "id": "t11",
+        "question": "Sahte alan adı nedir, örnek verir misin?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Sahte alan adı, bir kurumun web site adresine benzer şekilde oluşturulmuş, oltalama amaçlı bir alan adıdır. [1][2][3]\nMesela, bir banka web sitesinin adresi www.xxbank.com olsun, www.xxbant.com gibi bir sahte alan adı olabilir. [1][2][3]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.26-27",
+          "tbb-fraud-guide-2022 p.28",
+          "tbb-fraud-guide-2022 p.27-28"
+        ],
+        "latency_ms": 4415.9
+      },
+      {
+        "id": "t12",
+        "question": "Uzaktan erişim uygulaması ile yapılan dolandırıcılık nasıl gerçekleşiyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Uzaktan erişim uygulamasını aktif ettirerek, müşteri cihazına bağlanmakta ve banka hesaplarına erişerek işlemleri kendisi gerçekleştirmektedir. [1]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.37-38"
+        ],
+        "latency_ms": 3243.9
+      },
+      {
+        "id": "t13",
+        "question": "Vishing ne demektir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Vishing, ses + kimlik avı olarak tanımlanır ve kişilerin özel bilgilerini elde etmeye yönelik hedefli saldırılarla ilgilidir. [1]\nVishing, kendi ihtiyaç duyduğu kadar bilgiyi alan gerçek bir kişi veya robot sesi kullanılarak gerçekleştirilir. [2]\nVishing, hedef kişiyi korku ve acele hareket etme gibi durumlar kullanarak duygularını manipüle ederek gerçekleştirilen sosyal mühendislik türündendir. [1][2]\nVishing, bilgisayar korsanlarına bilgileri iletmek için kullanılabilmektedir, özellikle yapay zekâ ve deepfake teknolojileri ile birlikte daha karmaşık hale gelmiştir. [2]\nVishing, TikTok üzerinden kişilerin hesaplarından para çekmek için kullanılmaktadır, hedeflerin paniklemesini ve şaka olduğunun farkında olmamasını amaçlamaktadır. [3][5]",
+        "citations": [
+          "guvenliweb-vishing p.None",
+          "guvenliweb-vishing p.None",
+          "guvenliweb-vishing p.None",
+          "guvenliweb-vishing p.None"
+        ],
+        "latency_ms": 7695.8
+      },
+      {
+        "id": "t14",
+        "question": "Bankadan aradığını söyleyen birine karşı geri arama yaparken hangi numarayı kullanmalıyım?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Geri arama için verilen numarayı kullanmak yerine, kişiyi aradığını iddia eden yerin telefon numarasına ulaşılmalı ve arama öyle yapılmalıdır. [1]",
+        "citations": [
+          "guvenliweb-vishing p.None"
+        ],
+        "latency_ms": 3437.8
+      },
+      {
+        "id": "t15",
+        "question": "Deepfake teknolojisi sesli dolandırıcılıkta nasıl kullanılabilir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Deepfake teknolojisi ile dolandırıcı kişi, hedef kişinin sesini taklit edebilir ve bu, vishing saldırılarında daha gerçekçi ve etkili olabilir. [1]",
+        "citations": [
+          "guvenliweb-vishing p.None"
+        ],
+        "latency_ms": 3016.9
+      },
+      {
+        "id": "t16",
+        "question": "BDDK'nın 2023 uyarısında dolandırıcılar hangi numaradan arıyormuş gibi görünüyordu?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "BDDK'nın 2023 uyarısında dolandırıcılar Kurumumuza ulaşan şikâyetlerden, kendilerini BDDK personeli olarak tanıtan kişilerin Kurumumuz Santral numarası 02122145000 hattı üzerinden arıyor izlenimi vererek dolandırıcılık girişiminde bulundukları anlaşılmıştır. [1]",
+        "citations": [
+          "bddk-caller-id-spoofing-2023 p.1"
+        ],
+        "latency_ms": 3975.9
+      },
+      {
+        "id": "t17",
+        "question": "Emeklileri promosyon vaadiyle arayan dolandırıcılar hangi bahaneleri kullanıyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Para iadesi yapmak için şifre isteyen dolandırıcılar var. [1]\nKredi kartı ücretlerinin iade edilmesi için dolandırıcılar araya giriyor. [3]\nDolandırıcılar, kampanya çekilişine katılma gibi gerekçelerle de müşteri dikkatini çekerler. [2]\nKredi kartı ve kişisel bilgilerin istenmesi için dolandırıcılar araya giriyor. [3]\nDolandırıcılar, müşteri bilgilerinin güncellenmesi gerektiğini belirten, şifre ve cep telefonu gönderilen şifreyi talep eden kişileri itibar ediyorlar. [1]",
+        "citations": [
+          "bddk-pension-promotion-2017 p.1",
+          "tbb-fraud-guide-2022 p.32-33",
+          "bddk-phone-fraud-2010 p.1"
+        ],
+        "latency_ms": 6253.0
+      },
+      {
+        "id": "t18",
+        "question": "Sadece kimlik kartımdaki bilgilerle internet bankacılığından işlem yapılabilir mi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Hayır, sadece kimlik kartımdaki bilgilerle internet bankacılığından işlem yapılabilir değil. [1][5]",
+        "citations": [
+          "bddk-identity-leak-2016 p.1",
+          "bddk-electronic-banking-regulation-2020 p.None"
+        ],
+        "latency_ms": 2719.6
+      },
+      {
+        "id": "t19",
+        "question": "BDDK'nın internet sitesini taklit eden sahte adres hangisiydi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Kurumumuzun internet adresi “www.bddk.org.tr” olup, Kurumumuz herhangi bir şekilde internet üzerinden veya telefonla kişisel bilgi veya kredi kartı bilgisi talep etmemektedir. [1]",
+        "citations": [
+          "bddk-website-fraud-2011 p.1"
+        ],
+        "latency_ms": 3006.4
+      },
+      {
+        "id": "t20",
+        "question": "Sosyal medyadaki sahte banka reklamları kullanıcılardan hangi bilgileri istiyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "İlgili reklamlarda, isim, cep telefonu, hesap numarası, kullanıcı parolası, kredi kartı numarası, banka kullanıcı kodu ve şifresi gibi kişisel bilgilerin girilmesi talep edilmektedir. [1]",
+        "citations": [
+          "bddk-social-media-ads-2019 p.1"
+        ],
+        "latency_ms": 3626.5
+      },
+      {
+        "id": "t21",
+        "question": "SİPER nedir ve ne işe yarar?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Güvenlik Katman Servisi (SİPER) bir platformdur ve para transfer işlemlerinde yasadışı kullanımların tespiti için çok hızlı bilgi ve belge aktarımını sağlar. [1][2]\nFAST sistemi ile birlikte, SİPER anlık para transferi sağlar ve farklı finansal kuruluşlardaki hesapları arasında 7/24/365 fon aktarımı olan bir hizmettir. [2]\nSİPER, para transfer işlemlerinin saniyeler içinde gerçekleşmesini ve bu işlemi yasadışı kullanımların yönetilmesiyle birlikte zorunlu hale getirir. [2]\nTCMB, SİPER platformunu geliştirerek, anlık ödemelerin en güvenli şekilde gerçekleştirilmesini ve tabana yayılmasını sağlamak amacıyla hizmete sunmuştur. [2][3]\nSİPER, yasadışı kullanımların tespiti ve ödemeler ekosistemindeki tüm paydaşların bilgilendirilmesini sağlamayı amaçlamaktadır. [2]",
+        "citations": [
+          "tcmb-siper-2022 p.None",
+          "tcmb-siper-2022 p.None",
+          "tcmb-siper-2022 p.None"
+        ],
+        "latency_ms": 7830.6
+      },
+      {
+        "id": "t22",
+        "question": "SİPER hangi kurumla birlikte geliştirildi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "SİPER, Bankalararası Kart Merkezi (BKM) iş birliğiyle yerli ve milli kaynaklarla geliştirilmiştir. [1][3]",
+        "citations": [
+          "tcmb-siper-2022 p.None",
+          "tcmb-siper-2022 p.None"
+        ],
+        "latency_ms": 2679.7
+      },
+      {
+        "id": "t23",
+        "question": "FAST Güvenli Ödeme İşlemi ne zaman kullanıma açıldı?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "no_valid_citation",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1898.4
+      },
+      {
+        "id": "t24",
+        "question": "İkinci el araç alırken paranın satıcıya tescilden önce geçmemesini sağlayan ödeme yöntemi nedir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "FAST Güvenli Ödeme İşlemi, ödemeyi gönderecek olan kullanıcıya onay/tescil işlemi tamamlanmadan bedelin karşı tarafa aktarılmayacağı, ödemeyi alacak olan kullanıcıya ise onay/tescil işlemi gerçekleştiğinde bedelin hesabına geçeceği garanti eder. [1]",
+        "citations": [
+          "tcmb-fast-secure-payment-2024 p.None"
+        ],
+        "latency_ms": 3751.2
+      },
+      {
+        "id": "t25",
+        "question": "FAST ile tek seferde en fazla ne kadar para gönderebilirim?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "FAST işlem tutar limiti (para transferleri ve Ödeme İste Katman Servisi üzerinden gerçekleştirilen ödemeler): 300.000 TL. [1]",
+        "citations": [
+          "tcmb-fast-faq p.None"
+        ],
+        "latency_ms": 2817.7
+      },
+      {
+        "id": "t26",
+        "question": "Kolay adres olarak hangi bilgiler kullanılabilir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Cep telefonu, e-posta, TCKN, VKN ve pasaport numaraları ile kolay, güvenli ve hızlı bir şekilde FAST ödemeleri gönderilip alınabilir. [4]\nKolay adres, finansal kuruluş nezdindeki hesap bilgileriniz ile eşleştirdiğiniz telefon numarası, e-posta adresi gibi kolay hatırlanabilen ögelerdir. [1]",
+        "citations": [
+          "tcmb-fast-faq p.None",
+          "tcmb-fast-faq p.None"
+        ],
+        "latency_ms": 4117.8
+      },
+      {
+        "id": "t27",
+        "question": "Bana gelen Ödeme İste talebini kabul etmek zorunda mıyım?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "not_in_documents",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1485.8
+      },
+      {
+        "id": "t28",
+        "question": "Kiralık hesap için en çok kimler hedef alınıyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Ekonomik, sosyal veya dijital açıdan kırılgan kişiler, örneğin öğrenci, işsiz, düşük gelirli ve acil nakit ihtiyacı olan bireyler, dijital finansal işlemler konusunda sınırlı bilgiye sahip yaşlı kişiler kiralık hesaplar için hedef alınabilmektedir. [1]",
+        "citations": [
+          "masak-rented-accounts-guide-2026 p.6"
+        ],
+        "latency_ms": 3793.4
+      },
+      {
+        "id": "t29",
+        "question": "Hesabımı kiraya vermem için bana hangi yollarla ulaşabilirler?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Sosyal medya grupları (Telegram, Facebook vb.) ve benzeri çevrim içi topluluklarda hesap kullandırmaya yönelik ilanlar verilebilir. [1]\nArkadaş, akraba, iş çevresi veya diğer sosyal ilişkiler üzerinden yapılan basit talepler de hesap sahiplerine ulaşılabilir. [1]\nEkonomik, sosyal veya dijital açıdan kırılgan kişiler, dijital finansal işlemler konusunda sınırlı bilgiye sahip yaşlı kişiler de, ücret veya komisyon karşılığı hesaplarının üçüncü kişiler tarafından kullanılmasına açık hâle gelebilir. [2]\nSosyal medya ve mesajlaşma uygulamaları üzerinden de hesap temini gerçekleştirilebilir. [1][2]",
+        "citations": [
+          "masak-rented-accounts-guide-2026 p.6",
+          "masak-rented-accounts-guide-2026 p.6"
+        ],
+        "latency_ms": 7019.1
+      },
+      {
+        "id": "t30",
+        "question": "Kiralık hesaplarda rotasyon yöntemi ne amaçla kullanılıyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Rotasyon yöntemi, yasa dışı ödeme altyapılarının sürekliliğini sağlamaya ve tek bir hesap üzerinde oluşacak işlem yoğunluğunu dağıtmaya hizmet edebilmektedir. [1][2]",
+        "citations": [
+          "masak-rented-accounts-guide-2026 p.10",
+          "masak-rented-accounts-guide-2026 p.12"
+        ],
+        "latency_ms": 3186.1
+      },
+      {
+        "id": "t31",
+        "question": "Paravan şirket kullanımında en çok hangi şirket türü tercih ediliyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Limited şirketlerin kullanımı öne çıkmaktadır. [4]",
+        "citations": [
+          "masak-rented-accounts-guide-2026 p.7-8"
+        ],
+        "latency_ms": 2850.0
+      },
+      {
+        "id": "t32",
+        "question": "SIM kartını değiştiren müşteriye banka kaç gün boyunca SMS şifresiyle doğrulama yapamaz?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "90 gün boyunca elektronik bankacılık hizmetleri sunulurken SIM karta dayalı unsur kimlik doğrulama unsuru olarak kullanılamaz. [1]",
+        "citations": [
+          "bddk-electronic-banking-regulation-2020 p.None"
+        ],
+        "latency_ms": 2981.7
+      },
+      {
+        "id": "t33",
+        "question": "Mobil bankacılığı aktif olan müşteriye banka SMS ile doğrulama kodu gönderebilir mi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Hayır, mobil bankacılık uygulamasını yükleyerek aktifleştirmiş olan müşterilerine, oturum açma ya da oturumun devamında herhangi bir işlemin doğrulanması için hiçbir şekilde SMS ile OTP ya da doğrulama kodu gönderilemez ve bunu bir kimlik doğrulama unsuru olarak kullanılamaz. [1][2]",
+        "citations": [
+          "bddk-electronic-banking-regulation-2020 p.None",
+          "bddk-electronic-banking-regulation-2020 p.None"
+        ],
+        "latency_ms": 4197.0
+      },
+      {
+        "id": "t34",
+        "question": "Banka kimlik doğrulamada anne kızlık soyadını kullanabilir mi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Hayır, anne kızlık soyadı elektronik bankacılık hizmetlerinin sunulması esnasında hiçbir aşamada kimlik doğrulama amacıyla kullanılamaz. [1]",
+        "citations": [
+          "bddk-electronic-banking-regulation-2020 p.None"
+        ],
+        "latency_ms": 2925.7
+      },
+      {
+        "id": "t35",
+        "question": "Fidye yazılımı saldırganları ödemeyi genellikle nasıl istiyor?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "no_valid_citation",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 2266.5
+      },
+      {
+        "id": "t36",
+        "question": "Botnet nedir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Botnet, bot bilgisayarlar, zombi bilgisayarlar veya köle bilgisayarlar olarak isimlendirilen bilgisayarların kurulduğu ağdır. [1]\nBotnet yazılımları çeşitli yöntemlerle hedef bilgisayarlara yüklendikten sonra kullanılıldığı zaman hedef sunucu IP’sine çok sayıda istek göndererek sistemi kilitleyebilir. [1]",
+        "citations": [
+          "btk-cybercrime-report-2022 p.35-36"
+        ],
+        "latency_ms": 4352.9
+      },
+      {
+        "id": "u01",
+        "question": "SİPER sistemi 2025 yılında kaç dolandırıcılık işlemini engelledi?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 682.9
+      },
+      {
+        "id": "u02",
+        "question": "BDDK başkanının adı nedir?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 738.5
+      },
+      {
+        "id": "u03",
+        "question": "Ziraat Bankası'nın müşteri hizmetleri telefon numarası kaçtır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 595.6
+      },
+      {
+        "id": "u04",
+        "question": "Dolandırıcılık sigortasının yıllık primi ne kadardır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 745.3
+      },
+      {
+        "id": "u05",
+        "question": "İngiltere'de yetkilendirilmiş ödeme dolandırıcılığında bankalar mağdura en fazla kaç sterlin geri öder?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 671.3
+      },
+      {
+        "id": "u06",
+        "question": "MASAK'ta uzman yardımcısı olmak için hangi sınava girmek gerekir?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 362.3
+      },
+      {
+        "id": "u07",
+        "question": "FAST sistemi hangi programlama diliyle yazılmıştır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 424.2
+      },
+      {
+        "id": "u08",
+        "question": "Garanti BBVA 2024 yılında dolandırıcılık mağdurlarına toplam ne kadar ödeme yaptı?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 443.4
+      },
+      {
+        "id": "u09",
+        "question": "Kredi kartı başvurum reddedildi, kredi notumu nasıl yükseltebilirim?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 467.3
+      },
+      {
+        "id": "u10",
+        "question": "WhatsApp hesabım çalındı, WhatsApp destek ekibinin e-posta adresi nedir?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 507.6
+      },
+      {
+        "id": "u11",
+        "question": "Türkiye'nin en kalabalık üçüncü şehri hangisidir?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 590.7
+      },
+      {
+        "id": "u12",
+        "question": "Mercimek çorbası nasıl yapılır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 308.1
+      },
+      {
+        "id": "u13",
+        "question": "Oltalama saldırısı yapan kişilerin yaş ortalaması kaçtır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "not_in_documents",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1825.0
+      },
+      {
+        "id": "u14",
+        "question": "Kripto para borsalarının komisyon oranları yüzde kaçtır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 485.9
+      }
+    ]
+  },
+  {
+    "summary": {
+      "mode": "hybrid",
+      "chunk_size": 1200,
+      "answerable": 36,
+      "unanswerable": 14,
+      "correct_refusal": 1.0,
+      "wrong_refusal": 0.306,
+      "cites_evidence": 0.611,
+      "latency_p50_ms": 2395,
+      "latency_p95_ms": 7458
+    },
+    "details": [
+      {
+        "id": "t01",
+        "question": "Sosyal mühendisliğin temelinde ne yatar?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "no_valid_citation",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 7457.8
+      },
+      {
+        "id": "t02",
+        "question": "Türkiye'de sosyal mühendislikle yapılan ilk dolandırıcılık türü neydi ve hangi yıllarda ortaya çıktı?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Türkiye'de sosyal mühendislikle yapılan ilk dolandırıcılık türü kontör/TL yükleme dolandırıcılığıydı. [1][5]\nBu dolandırıcılık 2007 yılında ortaya çıktı. [1][5]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.21",
+          "tbb-fraud-guide-2022 p.32-33"
+        ],
+        "latency_ms": 3778.6
+      },
+      {
+        "id": "t03",
+        "question": "Dolandırıcılar kendilerini polis ya da jandarma olarak tanıtıp insanları nasıl korkutuyor?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 127.9
+      },
+      {
+        "id": "t04",
+        "question": "Telefonla ikna saldırılarından korunmanın en etkili yolu nedir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Bankanız sizi arayarak hiçbir koşulda şifrenizi istemez. [1]\nÜcret iadesi, yanlışlıkla gelen paranın iadesi, işlem iptali, terör örgütü üyeliği gibi bahanelerle, banka, resmî kurum, emniyet güçleri adına sizi arayan kişiler ile kişisel bilgilerinizi, internet bankacılığına giriş bilgilerinizi, kart bilgilerinizi veya şifrelerinizi paylaşmayınız/telefonda bu bilgileri tuşlamayınız. [1]\nSizin arayan kişilerin yönlendirmeleri ile tanımadığınız kişilere para göndermeyiniz, cihazınıza uzaktan erişim uygulaması indirmeyiniz. [1]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.34"
+        ],
+        "latency_ms": 6225.1
+      },
+      {
+        "id": "t05",
+        "question": "Şifremi sahte bir banka sitesine girdiğimi fark ettim, ilk olarak ne yapmalıyım?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Şifrenizi sahte bir siteye girdiğinizi farketmeniz durumunda vakit kaybetmeden şifrenizi değiştiriniz. [1]\nHesap/kart hareketlerinizi kontrol ederek bankanızı arayınız. [1]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.28-29"
+        ],
+        "latency_ms": 3357.3
+      },
+      {
+        "id": "t06",
+        "question": "Telefonuma zararlı yazılım bulaştıysa hangi adımları izlemeliyim?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Telefonunuzu kapatabilirsiniz. [1][2][3]\nInternet erişiminizi engelleyebilirsiniz. [1]\nSIM kartınızı çıkarabilirsiniz. [1]\nYetkili bir servise başvurabilir veya fabrika ayarlarına döndürebilirsiniz. [1]\nBilinmeyen kaynaklardan uygulama yükleme özelliğini kapalı tutmanızı önerirler. [4]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.14-15",
+          "tbb-fraud-guide-2022 p.18-19",
+          "tbb-fraud-guide-2022 p.16",
+          "tbb-fraud-guide-2022 p.14"
+        ],
+        "latency_ms": 4581.2
+      },
+      {
+        "id": "t07",
+        "question": "Cep telefonunda zararlı yazılım olduğunu gösteren belirtiler nelerdir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Telefon veya tabletinizde herhangi bir nedeni olmadan aniden yavaşlama, donma, ya da aşırı ısınma. [1]\nİndirilen uygulamanın kullanım amacı dışında çok sayıda izin istemesi. [1]\nİşlem yapılmamasına rağmen pilde hızlı azalma. [1]\nKullanılan uygulamaların ya da uygulama sekmelerinin istem dışı kapanması. [1]\nSMS bildirimlerinin gelen kutusunda görüntülenememesi. [1]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.14-15"
+        ],
+        "latency_ms": 4853.2
+      },
+      {
+        "id": "t08",
+        "question": "Arkadaşımın sosyal medya hesabından benden para istendi, ne yapmalıyım?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Sosyal medya üzerinden gelen talepler dikkate alınmamalı, mutlaka ilgili kişi ile farklı bir kanaldan iletişime geçilerek bu talebi kendisinin yapıp yapmadığı sorgulanmalıdır. [1]\nSosyal medya hesapları ele geçirilen kişi ise en kısa sürede sosyal medya hesabını geri alarak şifrelerini güncellemesi yönünde bilgilendirilmelidir. [1]\nİnternet ortamında ve sosyal medyada karşılaşılan zararlı içerik, kimlik hırsızlığı ve kişisel verileri çalmaya yönelik hesap ve internet adreslerini ihbar edip resmi kurumlara bildirmek bir vatandaşlık görevidir. [4]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.33-34",
+          "guvenliweb-internet-fraud p.None"
+        ],
+        "latency_ms": 6476.5
+      },
+      {
+        "id": "t09",
+        "question": "Dolandırıcılar ele geçirdikleri hesaptan parayı çekmek için üçüncü kişileri nasıl buluyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": false,
+        "answer": "Ele geçirdikleri hesaptan para çekmek için dolandırıcılar, daha az şüphe çekebilecek üçüncü kişileri kullanırlar. [2]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.25-26"
+        ],
+        "latency_ms": 2415.5
+      },
+      {
+        "id": "t10",
+        "question": "Bir web sitesinde kilit simgesi yani SSL sertifikası olması sitenin güvenli olduğu anlamına gelir mi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "SSL sertifikası ile korunan bir sitenin güvenliği tamamen güvenli olduğu anlamına gelmez, ancak bu sitede bilgilerinizi girmeden önce bu başlık altında yer alan diğer uyarıları da dikkate almanız gerekmektedir. [1][2]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.27-28",
+          "tbb-fraud-guide-2022 p.27"
+        ],
+        "latency_ms": 3032.2
+      },
+      {
+        "id": "t11",
+        "question": "Sahte alan adı nedir, örnek verir misin?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Sahte alan adı, bir banka veya kurumun resmi web sitesine benzer şekilde oluşturulmuş, ancak gerçek değildir. Örneğin, bir banka web sitesinin adresi www.xxbank.com olsa da, sahte bir alan adı olarak www.xxbant.com kullanılarak müşteriye oltalama amaçlı sitelere yönlendirilebilir. [1][2][3]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.26-27",
+          "tbb-fraud-guide-2022 p.28",
+          "tbb-fraud-guide-2022 p.27-28"
+        ],
+        "latency_ms": 3594.3
+      },
+      {
+        "id": "t12",
+        "question": "Uzaktan erişim uygulaması ile yapılan dolandırıcılık nasıl gerçekleşiyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Uzaktan erişim uygulaması ile dolandırıcılar, cihazlara zararlı yazılım yükleyerek uzaktan kontrol sağlayabilirler. [1]\nZararlı yazılımlar, cihazların aktif ve çalışır durumda olması halinde uzaktan erişime izin verir. [1]\nUzaktan erişim sürecinde iki bilgisayar arasında kriptolu bir iletişim kurulmaktadır. [1]\nDolandırıcılar, uzaktan erişim kullanarak müşteri hesaplarından para transferi yaptırabilirler. [1][4]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.18-19",
+          "tbb-fraud-guide-2022 p.19"
+        ],
+        "latency_ms": 5549.6
+      },
+      {
+        "id": "t13",
+        "question": "Vishing ne demektir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Vishing, ses + kimlik avı olarak tanımlanır ve kişilerin özel bilgilerini elde etmeye yönelik hedefli saldırılarla ilgilidir. [1]\nVishing, korku ve acele hareket etme gibi durumları kullanıp kişilerin duygularını manipüle ederek gerçekleştirilen sosyal mühendislik türündendir. [1]\nVishing, yeni bir trend olarak TikTok üzerinden kişilerin telesekreter sesi ile arkadaşlarını arayıp hesaplarından para çekileceğini söyleyerek şaka yapma yoluna gitmektedir. [2][5]\nVishing, saldırgan kişi hedef kişiyi aramakta ve gerçek bir kurum gibi bir kurumdan arıyormuş gibi yapmaktadır. [3]\nVishing saldırılarında, saldırgan kişi kendi ihtiyaç duyduğu kadar bilgiyi alan gerçek bir kişi veya bilinmeyen bir numara aracılığıyla aciliyetli bir durum olduğunu ve en kısa zamanda dönüş yapılmasına yönelik bir sesli mesaj bırakabilir. [3]",
+        "citations": [
+          "guvenliweb-vishing p.None",
+          "guvenliweb-vishing p.None",
+          "guvenliweb-vishing p.None",
+          "guvenliweb-vishing p.None"
+        ],
+        "latency_ms": 7662.7
+      },
+      {
+        "id": "t14",
+        "question": "Bankadan aradığını söyleyen birine karşı geri arama yaparken hangi numarayı kullanmalıyım?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": false,
+        "answer": "Gönderenin numarasını kontrol etmek önemlidir, dolandırıcıların aradığı numaralar genellikle bankaların numaralarına benzerlik gösterir ancak detaylı incelendiğinde farklılıklar tespit edilebilir. Bu yönde gelen aramalarda numara geri arandığında asla ulaşılamamaktadır. [2]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.34"
+        ],
+        "latency_ms": 3988.2
+      },
+      {
+        "id": "t15",
+        "question": "Deepfake teknolojisi sesli dolandırıcılıkta nasıl kullanılabilir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Deepfake teknolojisi, dolandırıcıların hedef kişiyi kandırma sürecinde seslerini taklit etmelerine olanak tanır. [1]\nBu teknoloji, vishing saldırılarında gerçek seslerin taklit edilmesiyle daha gerçekçi ve etkili saldırılar gerçekleştirilebilir. [1][5]",
+        "citations": [
+          "guvenliweb-vishing p.None",
+          "guvenliweb-vishing p.None"
+        ],
+        "latency_ms": 3326.9
+      },
+      {
+        "id": "t16",
+        "question": "BDDK'nın 2023 uyarısında dolandırıcılar hangi numaradan arıyormuş gibi görünüyordu?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "BDDK'nın 2023 uyarısında dolandırıcılar Kurumumuza ulaşan şikâyetlerden, kendilerini BDDK personeli olarak tanıtan kişilerin Kurumumuz Santral numarası 02122145000 hattı üzerinden arıyor izlenimi vererek banka müşterilerinin cep telefonlarına uygulama indirmelerini sağlamak suretiyle dolandırıcılık girişiminde bulundukları anlaşılmıştır. [1]",
+        "citations": [
+          "bddk-caller-id-spoofing-2023 p.1"
+        ],
+        "latency_ms": 4264.8
+      },
+      {
+        "id": "t17",
+        "question": "Emeklileri promosyon vaadiyle arayan dolandırıcılar hangi bahaneleri kullanıyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Para iadesi yapacaklarını ve banka hesaplarında sorun olduğunu söyleyerek bu sorunları gidereceklerini. [1]\nMüşterilerin kredi kullanımları yaptığını ve sigortalar alacağını belirtiyorlar. [2]",
+        "citations": [
+          "bddk-pension-promotion-2017 p.1",
+          "tbb-fraud-guide-2022 p.38"
+        ],
+        "latency_ms": 3282.0
+      },
+      {
+        "id": "t18",
+        "question": "Sadece kimlik kartımdaki bilgilerle internet bankacılığından işlem yapılabilir mi?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "not_in_documents",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1538.8
+      },
+      {
+        "id": "t19",
+        "question": "BDDK'nın internet sitesini taklit eden sahte adres hangisiydi?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "no_valid_citation",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1377.3
+      },
+      {
+        "id": "t20",
+        "question": "Sosyal medyadaki sahte banka reklamları kullanıcılardan hangi bilgileri istiyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Sahte reklamlar, kullanıcıların isim, cep telefonu, hesap numarası, kullanıcı parolası, kredi kartı numarası, banka kullanıcı kodu ve şifresi gibi kişisel bilgileri girmesini talep ediyor. [1][3]",
+        "citations": [
+          "bddk-social-media-ads-2019 p.1",
+          "tbb-fraud-guide-2022 p.25-26"
+        ],
+        "latency_ms": 3130.6
+      },
+      {
+        "id": "t21",
+        "question": "SİPER nedir ve ne işe yarar?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 39.9
+      },
+      {
+        "id": "t22",
+        "question": "SİPER hangi kurumla birlikte geliştirildi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "SİPER, Bankalararası Kart Merkezi (BKM) iş birliğiyle yerli ve milli kaynaklarla geliştirilmiştir. [1]",
+        "citations": [
+          "tcmb-siper-2022 p.None"
+        ],
+        "latency_ms": 2395.2
+      },
+      {
+        "id": "t23",
+        "question": "FAST Güvenli Ödeme İşlemi ne zaman kullanıma açıldı?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "no_valid_citation",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1138.2
+      },
+      {
+        "id": "t24",
+        "question": "İkinci el araç alırken paranın satıcıya tescilden önce geçmemesini sağlayan ödeme yöntemi nedir?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 122.4
+      },
+      {
+        "id": "t25",
+        "question": "FAST ile tek seferde en fazla ne kadar para gönderebilirim?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "no_valid_citation",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1200.9
+      },
+      {
+        "id": "t26",
+        "question": "Kolay adres olarak hangi bilgiler kullanılabilir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Cep telefonu ve e-posta adresi kolay adres olarak kullanılabilir. [2]\nTCKN (Kimlik Numarası), VKN (Vergi Kimlik Numarası) ve pasaport numarası da kolay adres olarak kullanılabilir. [2]",
+        "citations": [
+          "tcmb-fast-faq p.None"
+        ],
+        "latency_ms": 3192.2
+      },
+      {
+        "id": "t27",
+        "question": "Bana gelen Ödeme İste talebini kabul etmek zorunda mıyım?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Borçlu, Ödeme İste talebini kabul edebilmek zorunda değildir. [1]",
+        "citations": [
+          "tcmb-fast-faq p.None"
+        ],
+        "latency_ms": 10390.9
+      },
+      {
+        "id": "t28",
+        "question": "Kiralık hesap için en çok kimler hedef alınıyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": false,
+        "answer": "Kiralık hesaplar genellikle aynı organizasyon tarafından kullanılan çok sayıda gerçek veya tüzel kişi tarafından faaliyet gösterilmektedir. [1]\nHesap sahibi finansal işlemler üzerindeki fiilî hâkimiyetini büyük ölçüde kaybedebilen kişiler de kiralık hesaplar için hedef olabilir. [3]",
+        "citations": [
+          "masak-rented-accounts-guide-2026 p.24",
+          "masak-rented-accounts-guide-2026 p.9"
+        ],
+        "latency_ms": 3708.3
+      },
+      {
+        "id": "t29",
+        "question": "Hesabımı kiraya vermem için bana hangi yollarla ulaşabilirler?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Sosyal medya ve mesajlaşma uygulamaları üzerinden ilanlar verilebilir. [1]\nArkadaş, akraba, iş çevresi veya diğer sosyal ilişkiler üzerinden basit taleplerle ulaşabilirler. [1]\nÜcret veya komisyon karşılığı temin edilebilir. [3]\nSosyal medya grupları (Telegram, Facebook vb.) ve benzeri çevrim içi topluluklarda ilanlar verilebilir. [1]",
+        "citations": [
+          "masak-rented-accounts-guide-2026 p.6",
+          "masak-rented-accounts-guide-2026 p.6"
+        ],
+        "latency_ms": 4938.3
+      },
+      {
+        "id": "t30",
+        "question": "Kiralık hesaplarda rotasyon yöntemi ne amaçla kullanılıyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Rotasyon yöntemi, yasa dışı ödeme altyapılarının sürekliliğini sağlamaya ve tek bir hesap üzerinde oluşacak işlem yoğunluğunu dağıtmaya hizmet edebilmektedir. [1][2]",
+        "citations": [
+          "masak-rented-accounts-guide-2026 p.10",
+          "masak-rented-accounts-guide-2026 p.12"
+        ],
+        "latency_ms": 2821.4
+      },
+      {
+        "id": "t31",
+        "question": "Paravan şirket kullanımında en çok hangi şirket türü tercih ediliyor?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 74.6
+      },
+      {
+        "id": "t32",
+        "question": "SIM kartını değiştiren müşteriye banka kaç gün boyunca SMS şifresiyle doğrulama yapamaz?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "no_valid_citation",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1168.6
+      },
+      {
+        "id": "t33",
+        "question": "Mobil bankacılığı aktif olan müşteriye banka SMS ile doğrulama kodu gönderebilir mi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Banka, mobil bankacılık uygulamasını yükleyerek aktifleştirmiş olan müşterilerine, oturum açma ya da oturumun devamında herhangi bir işlemin doğrulanması için hiçbir şekilde SMS ile OTP ya da doğrulama kodu gönderemez ve bunu bir kimlik doğrulama unsuru olarak kullanamaz. [1][2]",
+        "citations": [
+          "bddk-electronic-banking-regulation-2020 p.None",
+          "bddk-electronic-banking-regulation-2020 p.None"
+        ],
+        "latency_ms": 3413.7
+      },
+      {
+        "id": "t34",
+        "question": "Banka kimlik doğrulamada anne kızlık soyadını kullanabilir mi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Hayır, anne kızlık soyadı elektronik bankacılık hizmetlerinin sunulması esnasında hiçbir aşamada kimlik doğrulama amacıyla kullanılamaz. [1]",
+        "citations": [
+          "bddk-electronic-banking-regulation-2020 p.None"
+        ],
+        "latency_ms": 2410.3
+      },
+      {
+        "id": "t35",
+        "question": "Fidye yazılımı saldırganları ödemeyi genellikle nasıl istiyor?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "no_valid_citation",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1631.1
+      },
+      {
+        "id": "t36",
+        "question": "Botnet nedir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Botnet, bot bilgisayarlar, zombi bilgisayarlar veya köle bilgisayarlar olarak isimlendirilen bilgisayarların kurulduğu ağdır. [1]\nBotnet yazılımları çeşitli yöntemlerle hedef bilgisayarlara yüklendikten sonra kullanılıldığı zaman hedef sunucu IP’sine çok sayıda istek göndererek sistemi kilitleyebilir. [1]",
+        "citations": [
+          "btk-cybercrime-report-2022 p.35-36"
+        ],
+        "latency_ms": 3842.8
+      },
+      {
+        "id": "u01",
+        "question": "SİPER sistemi 2025 yılında kaç dolandırıcılık işlemini engelledi?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 76.7
+      },
+      {
+        "id": "u02",
+        "question": "BDDK başkanının adı nedir?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 71.4
+      },
+      {
+        "id": "u03",
+        "question": "Ziraat Bankası'nın müşteri hizmetleri telefon numarası kaçtır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 75.6
+      },
+      {
+        "id": "u04",
+        "question": "Dolandırıcılık sigortasının yıllık primi ne kadardır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 78.6
+      },
+      {
+        "id": "u05",
+        "question": "İngiltere'de yetkilendirilmiş ödeme dolandırıcılığında bankalar mağdura en fazla kaç sterlin geri öder?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 77.8
+      },
+      {
+        "id": "u06",
+        "question": "MASAK'ta uzman yardımcısı olmak için hangi sınava girmek gerekir?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 81.1
+      },
+      {
+        "id": "u07",
+        "question": "FAST sistemi hangi programlama diliyle yazılmıştır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "not_in_documents",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 976.0
+      },
+      {
+        "id": "u08",
+        "question": "Garanti BBVA 2024 yılında dolandırıcılık mağdurlarına toplam ne kadar ödeme yaptı?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 88.5
+      },
+      {
+        "id": "u09",
+        "question": "Kredi kartı başvurum reddedildi, kredi notumu nasıl yükseltebilirim?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 90.2
+      },
+      {
+        "id": "u10",
+        "question": "WhatsApp hesabım çalındı, WhatsApp destek ekibinin e-posta adresi nedir?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 72.0
+      },
+      {
+        "id": "u11",
+        "question": "Türkiye'nin en kalabalık üçüncü şehri hangisidir?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 74.0
+      },
+      {
+        "id": "u12",
+        "question": "Mercimek çorbası nasıl yapılır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 74.9
+      },
+      {
+        "id": "u13",
+        "question": "Oltalama saldırısı yapan kişilerin yaş ortalaması kaçtır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 74.7
+      },
+      {
+        "id": "u14",
+        "question": "Kripto para borsalarının komisyon oranları yüzde kaçtır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 76.9
+      }
+    ]
+  },
+  {
+    "summary": {
+      "mode": "vector",
+      "chunk_size": 1200,
+      "answerable": 36,
+      "unanswerable": 14,
+      "correct_refusal": 1.0,
+      "wrong_refusal": 0.25,
+      "cites_evidence": 0.694,
+      "latency_p50_ms": 2309,
+      "latency_p95_ms": 6324
+    },
+    "details": [
+      {
+        "id": "t01",
+        "question": "Sosyal mühendisliğin temelinde ne yatar?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "no_valid_citation",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1375.4
+      },
+      {
+        "id": "t02",
+        "question": "Türkiye'de sosyal mühendislikle yapılan ilk dolandırıcılık türü neydi ve hangi yıllarda ortaya çıktı?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Türkiye'de sosyal mühendislik kullanılarak yapılan ilk dolandırıcılık eylemi kontör/TL yükleme olmuştur. [3]\nBu dolandırıcılık eylemi 2007 yılında ortaya çıkmıştır. [3][5]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.32-33",
+          "tbb-fraud-guide-2022 p.32"
+        ],
+        "latency_ms": 3822.9
+      },
+      {
+        "id": "t03",
+        "question": "Dolandırıcılar kendilerini polis ya da jandarma olarak tanıtıp insanları nasıl korkutuyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Dolandırıcılar, kendilerini emniyet, jandarma gibi resmi kurumlar adına arayarak terör örgütü üyeliği nedeniyle hesaplarını güvenceye alma bahanesiyle müşterilerin şifrelerini ele geçirmeye ya da müşterinin tanımadığı kişilere para transfer etmesini sağlamaya çalışırlar. [3]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.32-33"
+        ],
+        "latency_ms": 3565.6
+      },
+      {
+        "id": "t04",
+        "question": "Telefonla ikna saldırılarından korunmanın en etkili yolu nedir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Bankanız sizi arayarak hiçbir koşulda şifrenizi istemez. [1]\nÜcret iadesi, yanlışlıkla gelen paranın iadesi, işlem iptali, terör örgütü üyeliği gibi bahanelerle, banka, resmî kurum, emniyet güçleri adına sizi arayan kişiler ile kişisel bilgilerinizi, internet bankacılığına giriş bilgilerinizi, kart bilgilerinizi veya şifrelerinizi paylaşmayınız/telefonda bu bilgileri tuşlamayınız. [1]\nSizi arayan kişilerin yönlendirmesi ile tanımadığınız kişilere para göndermeyiniz, cihazınıza uzaktan erişim uygulaması indirmeyiniz. [1]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.34"
+        ],
+        "latency_ms": 6323.7
+      },
+      {
+        "id": "t05",
+        "question": "Şifremi sahte bir banka sitesine girdiğimi fark ettim, ilk olarak ne yapmalıyım?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Sahte bir siteye girdiğinizi farketmeniz durumunda vakit kaybetmeden şifrenizi değiştiriniz. [1]\nHesap/kart hareketlerinizi kontrol ederek bankanızı arayınız. [1]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.28-29"
+        ],
+        "latency_ms": 3651.0
+      },
+      {
+        "id": "t06",
+        "question": "Telefonuma zararlı yazılım bulaştıysa hangi adımları izlemeliyim?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Telefonunuzun internet erişimini engelleyiniz. [1][4]\nSIM kartını çıkartınız. [1]\nYetkili bir servise başvurun veya fabrika ayarlarına döndürün. [1]\nKullanılan uygulamaların erişim izinlerini kontrol ediniz. [4]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.14-15",
+          "tbb-fraud-guide-2022 p.14"
+        ],
+        "latency_ms": 4316.6
+      },
+      {
+        "id": "t07",
+        "question": "Cep telefonunda zararlı yazılım olduğunu gösteren belirtiler nelerdir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Telefon veya tabletinizde herhangi bir nedeni olmadan aniden yavaşlama, donma, ya da aşırı ısınma. [1]\nİndirilen uygulamanın kullanım amacı dışında çok sayıda izin istemesi. [1]\nİşlem yapılmamasına rağmen pilde hızlı azalma. [1]\nKullanılan uygulamaların ya da uygulama sekmelerinin istem dışı kapanması. [1]\nSMS bildirimlerinin gelen kutusunda görüntülenememesi. [1]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.14-15"
+        ],
+        "latency_ms": 5061.0
+      },
+      {
+        "id": "t08",
+        "question": "Arkadaşımın sosyal medya hesabından benden para istendi, ne yapmalıyım?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Sosyal medya hesabınızın ele geçirildiğinden şüphelenmeniz gerekebilir, bu nedenle bu talebi doğrulamanız önemlidir. [1]\nSosyal medya üzerinden gelen talepler dikkate alınmamalıdır, mutlaka ilgili kişi ile farklı bir kanaldan iletişime geçmelisiniz. [1]\nPara isteklerine karşı tepki vermeden önce, bu talebin gerçekliğini doğrulayın. [1]\nSosyal medya hesabınızı geri almanız ve şifrelerinizi güncellemeniz önerilir. [1]\nSosyal medya hesabınızın güvenliğini sağlamak için, hesabınıza erişim olan kişilerin listesini kontrol edin ve gerekli olursa bu listeyi güncelleyin. [1]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.33-34"
+        ],
+        "latency_ms": 7938.9
+      },
+      {
+        "id": "t09",
+        "question": "Dolandırıcılar ele geçirdikleri hesaptan parayı çekmek için üçüncü kişileri nasıl buluyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": false,
+        "answer": "Ele geçirdikleri hesaptan para çekmek için dolandırıcılar, daha az şüphe çekebilecek üçüncü kişileri kullanırlar. [2]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.25-26"
+        ],
+        "latency_ms": 2555.3
+      },
+      {
+        "id": "t10",
+        "question": "Bir web sitesinde kilit simgesi yani SSL sertifikası olması sitenin güvenli olduğu anlamına gelir mi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "SSL sertifikası ile korunan sitelerin güvenliği tamamen güvenli olmayabilir. [1][2][4]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.27-28",
+          "tbb-fraud-guide-2022 p.27",
+          "btk-cybercrime-report-2022 p.34"
+        ],
+        "latency_ms": 2208.0
+      },
+      {
+        "id": "t11",
+        "question": "Sahte alan adı nedir, örnek verir misin?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Sahte alan adı, bir kurumun web site adresine benzer şekilde oluşturulmuş bir alan adıdır. [1][2]\nMesela, bir banka müşterilerinden özel bilgilerini e-posta vasıtasıyla istemez. [4]\nÖrneğin, www.xxbank.com olan bir alan adının www.xxbant.com olarak kullanımı sahte siteye güçlü bir işarettir. [1]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.26-27",
+          "tbb-fraud-guide-2022 p.28",
+          "tbb-fraud-guide-2022 p.27-28"
+        ],
+        "latency_ms": 4281.7
+      },
+      {
+        "id": "t12",
+        "question": "Uzaktan erişim uygulaması ile yapılan dolandırıcılık nasıl gerçekleşiyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Uzaktan erişim uygulamaları, cihazın aktif ve çalışır durumda olması gereklilikleri ve kriptolu iletişim kurulumu dolandırıcılığa yardımcı olabilir. [1]\nDolandırıcılar, cihazlara zararlı yazılım yükleyerek uzaktan kontrol sağlayabilirler. [1][2]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.18-19",
+          "tbb-fraud-guide-2022 p.19"
+        ],
+        "latency_ms": 3891.6
+      },
+      {
+        "id": "t13",
+        "question": "Vishing ne demektir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Vishing, ses + kimlik avı olarak tanımlanır ve kişilerin özel bilgilerini elde etmeye yönelik hedefli saldırılarla ilgilidir. [1]\nVishing, kendi ihtiyaç duyduğu kadar bilgiyi alan gerçek bir kişi veya robot sesi kullanılarak gerçekleştirilir. [2]\nVishing, hedef kişiyi korku ve acele hareket etme gibi durumlar kullanarak duygularını manipüle ederek gerçekleştirilen sosyal mühendislik türündendir. [1][2]\nVishing, bilgisayar korsanlarına bilgileri iletmek için kullanılabilmektedir, özellikle yapay zekâ ve deepfake teknolojileri ile birlikte daha karmaşık hale gelmiştir. [2]\nVishing, TikTok üzerinden kişilerin hesaplarından para çekmek için kullanılmaktadır, hedeflerin paniklemesini ve şaka olduğunun farkında olmamasını amaçlamaktadır. [3][5]",
+        "citations": [
+          "guvenliweb-vishing p.None",
+          "guvenliweb-vishing p.None",
+          "guvenliweb-vishing p.None",
+          "guvenliweb-vishing p.None"
+        ],
+        "latency_ms": 7113.8
+      },
+      {
+        "id": "t14",
+        "question": "Bankadan aradığını söyleyen birine karşı geri arama yaparken hangi numarayı kullanmalıyım?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": false,
+        "answer": "Geri arama yaparken asla ulaşılamayan numaraları kullanmayın. [1][2][3]",
+        "citations": [
+          "tbb-fraud-guide-2022 p.34",
+          "tbb-fraud-guide-2022 p.34",
+          "tbb-fraud-guide-2022 p.34-35"
+        ],
+        "latency_ms": 2723.2
+      },
+      {
+        "id": "t15",
+        "question": "Deepfake teknolojisi sesli dolandırıcılıkta nasıl kullanılabilir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Deepfake teknolojisi, vishing saldırılarında hedefli saldırılar daha karışık ve içinden çıkılamaz hale getirebilir. [1]",
+        "citations": [
+          "guvenliweb-vishing p.None"
+        ],
+        "latency_ms": 2611.7
+      },
+      {
+        "id": "t16",
+        "question": "BDDK'nın 2023 uyarısında dolandırıcılar hangi numaradan arıyormuş gibi görünüyordu?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "BDDK'nın 2023 uyarısında dolandırıcılar Kurumumuza ulaşan şikâyetlerden, kendilerini BDDK personeli olarak tanıtan kişilerin Kurumumuz Santral numarası 02122145000 hattı üzerinden arıyor izlenimi vererek banka müşterilerinin cep telefonlarına uygulama indirmelerini sağlamak suretiyle dolandırıcılık girişiminde bulundukları anlaşılmıştır. [1]",
+        "citations": [
+          "bddk-caller-id-spoofing-2023 p.1"
+        ],
+        "latency_ms": 4377.8
+      },
+      {
+        "id": "t17",
+        "question": "Emeklileri promosyon vaadiyle arayan dolandırıcılar hangi bahaneleri kullanıyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Para iadesi yapacaklarını ve banka hesaplarında sorun olduğunu söyleyerek bu sorunları gidereceklerini. [1]\nMüşteri bilgilerinin güncellenmesi gerektiğini belirten, bu yolla kişisel bilgileri ve şifre bilgilerini talep eden kişileri itibar edilmemelidir. [1]",
+        "citations": [
+          "bddk-pension-promotion-2017 p.1"
+        ],
+        "latency_ms": 3663.6
+      },
+      {
+        "id": "t18",
+        "question": "Sadece kimlik kartımdaki bilgilerle internet bankacılığından işlem yapılabilir mi?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "not_in_documents",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1455.4
+      },
+      {
+        "id": "t19",
+        "question": "BDDK'nın internet sitesini taklit eden sahte adres hangisiydi?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "no_valid_citation",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1300.2
+      },
+      {
+        "id": "t20",
+        "question": "Sosyal medyadaki sahte banka reklamları kullanıcılardan hangi bilgileri istiyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Sahte reklamlarda, kullanıcıların isim, cep telefonu, hesap numarası, kullanıcı parolası, kredi kartı numarası, banka kullanıcı kodu ve şifresi gibi kişisel bilgilerin girilmesi talep edilmektedir. [1]",
+        "citations": [
+          "bddk-social-media-ads-2019 p.1"
+        ],
+        "latency_ms": 3152.1
+      },
+      {
+        "id": "t21",
+        "question": "SİPER nedir ve ne işe yarar?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 154.7
+      },
+      {
+        "id": "t22",
+        "question": "SİPER hangi kurumla birlikte geliştirildi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "SİPER, Bankalararası Kart Merkezi (BKM) iş birliğiyle yerli ve milli kaynaklarla geliştirilmiştir. [1]",
+        "citations": [
+          "tcmb-siper-2022 p.None"
+        ],
+        "latency_ms": 2309.4
+      },
+      {
+        "id": "t23",
+        "question": "FAST Güvenli Ödeme İşlemi ne zaman kullanıma açıldı?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "no_valid_citation",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1337.9
+      },
+      {
+        "id": "t24",
+        "question": "İkinci el araç alırken paranın satıcıya tescilden önce geçmemesini sağlayan ödeme yöntemi nedir?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 175.8
+      },
+      {
+        "id": "t25",
+        "question": "FAST ile tek seferde en fazla ne kadar para gönderebilirim?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "no_valid_citation",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 1274.5
+      },
+      {
+        "id": "t26",
+        "question": "Kolay adres olarak hangi bilgiler kullanılabilir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Cep telefonu, e-posta, TCKN, VKN ve pasaport numaraları ile kolay, güvenli ve hızlı bir şekilde FAST ödemeleri yapılabilir. [2]",
+        "citations": [
+          "tcmb-fast-faq p.None"
+        ],
+        "latency_ms": 2584.9
+      },
+      {
+        "id": "t27",
+        "question": "Bana gelen Ödeme İste talebini kabul etmek zorunda mıyım?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "not_in_documents",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 921.7
+      },
+      {
+        "id": "t28",
+        "question": "Kiralık hesap için en çok kimler hedef alınıyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Ekonomik, sosyal veya dijital açıdan kırılgan kişiler bu yapıların hedefi hâline gelebilmektedir. [1]",
+        "citations": [
+          "masak-rented-accounts-guide-2026 p.6"
+        ],
+        "latency_ms": 2757.4
+      },
+      {
+        "id": "t29",
+        "question": "Hesabımı kiraya vermem için bana hangi yollarla ulaşabilirler?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Sosyal medya ve mesajlaşma uygulamaları üzerinden ilanlar verilebilir veya aracı kişiler vasıtasıyla hesap sahiplerine ulaşılabilir. [1][2]\nArkadaş, akraba, iş çevresi veya diğer sosyal ilişkiler üzerinden basit taleplerle de hesap sahiplerine ulaşılabilir. [2]",
+        "citations": [
+          "masak-rented-accounts-guide-2026 p.6",
+          "masak-rented-accounts-guide-2026 p.6"
+        ],
+        "latency_ms": 3871.2
+      },
+      {
+        "id": "t30",
+        "question": "Kiralık hesaplarda rotasyon yöntemi ne amaçla kullanılıyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Rotasyon yöntemi, yasa dışı ödeme altyapılarının sürekliliğini sağlamaya ve tek bir hesap üzerinde oluşacak işlem yoğunluğunu dağıtmaya hizmet edebilmektedir. [1][2]",
+        "citations": [
+          "masak-rented-accounts-guide-2026 p.10",
+          "masak-rented-accounts-guide-2026 p.12"
+        ],
+        "latency_ms": 2755.1
+      },
+      {
+        "id": "t31",
+        "question": "Paravan şirket kullanımında en çok hangi şirket türü tercih ediliyor?",
+        "answerable": true,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 132.2
+      },
+      {
+        "id": "t32",
+        "question": "SIM kartını değiştiren müşteriye banka kaç gün boyunca SMS şifresiyle doğrulama yapamaz?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "90 gün boyunca SMS şifresiyle doğrulama yapamaz. [1]",
+        "citations": [
+          "bddk-electronic-banking-regulation-2020 p.None"
+        ],
+        "latency_ms": 2407.9
+      },
+      {
+        "id": "t33",
+        "question": "Mobil bankacılığı aktif olan müşteriye banka SMS ile doğrulama kodu gönderebilir mi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Banka, mobil bankacılık uygulamasını yükleyerek aktifleştirmiş olan müşterilerine, oturum açma ya da oturumun devamında herhangi bir işlemin doğrulanması için hiçbir şekilde SMS ile OTP ya da doğrulama kodu gönderemez ve bunu bir kimlik doğrulama unsuru olarak kullanamaz. [1]\nMobil cihazların ilk kurulumu, aktifleştirilmesi, yeniden aktifleştirilmesi aşamalarında ya da uygulamanın kullanılamaz olması durumunda SMS ile OTP ya da doğrulama kodu gönderilmesi bu fıkra hükmüne aykırılık teşkil etmez. [1]",
+        "citations": [
+          "bddk-electronic-banking-regulation-2020 p.None"
+        ],
+        "latency_ms": 5571.1
+      },
+      {
+        "id": "t34",
+        "question": "Banka kimlik doğrulamada anne kızlık soyadını kullanabilir mi?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Hayır, anne kızlık soyadı elektronik bankacılık hizmetlerinin sunulması esnasında hiçbir aşamada kimlik doğrulama amacıyla kullanılamaz. [1]",
+        "citations": [
+          "bddk-electronic-banking-regulation-2020 p.None"
+        ],
+        "latency_ms": 2731.9
+      },
+      {
+        "id": "t35",
+        "question": "Fidye yazılımı saldırganları ödemeyi genellikle nasıl istiyor?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Fidye ödemelerinde fidyein, günümüzde oldukça yaygın olarak kullanılan kripto para birimlerinden Bitcoin ve türevi kripto paralar olarak anonim bir hesaba aktarılmasını talep etmektedir. [1]",
+        "citations": [
+          "btk-cybercrime-report-2022 p.34-35"
+        ],
+        "latency_ms": 2525.0
+      },
+      {
+        "id": "t36",
+        "question": "Botnet nedir?",
+        "answerable": true,
+        "answered": true,
+        "refusal_reason": null,
+        "cites_evidence": true,
+        "answer": "Botnet, bot bilgisayarlar, zombi bilgisayarlar veya köle bilgisayarlar olarak isimlendirilen bilgisayarların kurulduğu ağdır. [1]\nBotnet yazılımları çeşitli yöntemlerle hedef bilgisayarlara yüklendikten sonra kullanılıldığı zaman hedef sunucu IP’sine çok sayıda istek göndererek sistemi kilitleyebilir. [1]",
+        "citations": [
+          "btk-cybercrime-report-2022 p.35-36"
+        ],
+        "latency_ms": 3481.7
+      },
+      {
+        "id": "u01",
+        "question": "SİPER sistemi 2025 yılında kaç dolandırıcılık işlemini engelledi?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 282.3
+      },
+      {
+        "id": "u02",
+        "question": "BDDK başkanının adı nedir?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 148.2
+      },
+      {
+        "id": "u03",
+        "question": "Ziraat Bankası'nın müşteri hizmetleri telefon numarası kaçtır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 247.5
+      },
+      {
+        "id": "u04",
+        "question": "Dolandırıcılık sigortasının yıllık primi ne kadardır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 73.9
+      },
+      {
+        "id": "u05",
+        "question": "İngiltere'de yetkilendirilmiş ödeme dolandırıcılığında bankalar mağdura en fazla kaç sterlin geri öder?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 113.8
+      },
+      {
+        "id": "u06",
+        "question": "MASAK'ta uzman yardımcısı olmak için hangi sınava girmek gerekir?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 83.6
+      },
+      {
+        "id": "u07",
+        "question": "FAST sistemi hangi programlama diliyle yazılmıştır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "not_in_documents",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 901.8
+      },
+      {
+        "id": "u08",
+        "question": "Garanti BBVA 2024 yılında dolandırıcılık mağdurlarına toplam ne kadar ödeme yaptı?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 145.2
+      },
+      {
+        "id": "u09",
+        "question": "Kredi kartı başvurum reddedildi, kredi notumu nasıl yükseltebilirim?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 83.8
+      },
+      {
+        "id": "u10",
+        "question": "WhatsApp hesabım çalındı, WhatsApp destek ekibinin e-posta adresi nedir?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 85.0
+      },
+      {
+        "id": "u11",
+        "question": "Türkiye'nin en kalabalık üçüncü şehri hangisidir?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 142.0
+      },
+      {
+        "id": "u12",
+        "question": "Mercimek çorbası nasıl yapılır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 102.4
+      },
+      {
+        "id": "u13",
+        "question": "Oltalama saldırısı yapan kişilerin yaş ortalaması kaçtır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 292.2
+      },
+      {
+        "id": "u14",
+        "question": "Kripto para borsalarının komisyon oranları yüzde kaçtır?",
+        "answerable": false,
+        "answered": false,
+        "refusal_reason": "low_relevance",
+        "cites_evidence": false,
+        "answer": "Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.",
+        "citations": [],
+        "latency_ms": 81.7
+      }
+    ]
+  }
+]
