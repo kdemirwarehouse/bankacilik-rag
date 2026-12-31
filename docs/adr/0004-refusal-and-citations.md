@@ -16,6 +16,9 @@ claims, each with source numbers. Our own code then decides:
 
 Claims with invented source numbers are removed from the answer.
 
+The model writes the claims before `answerable`, so that it decides after collecting the
+evidence. With the opposite order it sometimes returned `true` without any claim.
+
 ## Consequences
 - An answer without a citation cannot reach the user.
 - A valid number shows which passage was used, not that the claim is correct.

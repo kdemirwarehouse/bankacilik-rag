@@ -16,6 +16,9 @@ BM25 uses a small Turkish tokenizer: correct lower-casing of I and İ, stop word
 and words cut to six letters as a simple form of stemming.
 
 ## Consequences
+- On the test questions the reranker brings almost all of the improvement. Hybrid search
+  alone is not better than vector search; it is kept because it adds candidates that the
+  reranker can use. See [the evaluation](../EVALUATION.md).
 - RRF uses only ranks, so the two score scales need no calibration.
 - Every stage writes its score into the metadata, which makes results explainable.
 - The BM25 index is kept in memory and rebuilt at start-up and after ingestion.
