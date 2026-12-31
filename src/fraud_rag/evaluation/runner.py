@@ -28,6 +28,7 @@ def run_evaluation(settings: Settings, arguments: argparse.Namespace) -> None:
     evaluate = evaluate_retrieval if arguments.target == "retrieval" else evaluate_answers
 
     pipeline = create_pipeline(settings)
+    pipeline.retrieve("ısınma sorusu")  # the first call is slow and would distort the latency
     summaries: list[Row] = []
     results: list[Row] = []
     for mode in modes:

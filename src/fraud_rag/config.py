@@ -35,7 +35,7 @@ class Settings(BaseSettings):
     embedding_passage_prefix: str = ""  # e5 models expect "passage: "
     embedding_batch_size: int = Field(default=16, ge=1)
     reranker_model: str = "BAAI/bge-reranker-v2-m3"
-    reranker_revision: str | None = None
+    reranker_revision: str = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
     llm_model: str = "qwen2.5:7b"
     ollama_url: str = "http://127.0.0.1:11434"
     llm_context_tokens: int = Field(default=6144, ge=2048)
@@ -48,9 +48,10 @@ class Settings(BaseSettings):
     context_count: int = Field(default=5, ge=1, le=20)
     rrf_k: int = Field(default=60, ge=1)
 
-    # Below these scores the question is refused without calling the LLM
-    min_rerank_score: float = Field(default=0.05, ge=0, le=1)
-    min_vector_score: float = Field(default=0.45, ge=0, le=1)
+    # Below these scores the question is refused without calling the LLM.
+    # Chosen on the dev questions; see docs/EVALUATION.md.
+    min_rerank_score: float = Field(default=0.2, ge=0, le=1)
+    min_vector_score: float = Field(default=0.6, ge=0, le=1)
 
     # API
     host: str = "127.0.0.1"
