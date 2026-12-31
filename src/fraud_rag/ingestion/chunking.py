@@ -38,14 +38,14 @@ def join_pages(pages: list[str]) -> tuple[str, list[int]]:
 
 
 def split_sections(text: str) -> Iterator[Section]:
-    """Start a new section at every heading."""
+    """Start a new section at every heading. The heading is not part of the text."""
     heading: str | None = None
     section_start = position = 0
     for line in text.splitlines(keepends=True):
         if is_heading(line):
             if text[section_start:position].strip():
                 yield Section(heading, section_start, text[section_start:position])
-            heading, section_start = line.strip(), position
+            heading, section_start = line.strip(), position + len(line)
         position += len(line)
     if text[section_start:].strip():
         yield Section(heading, section_start, text[section_start:])
