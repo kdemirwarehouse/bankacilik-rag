@@ -11,10 +11,14 @@ class Claim(BaseModel):
 
 
 class AnswerDraft(BaseModel):
-    """What the language model has to return. The schema makes citations mandatory."""
+    """What the language model has to return. The schema makes citations mandatory.
 
-    answerable: bool = Field(description="Soru yalnızca verilen kaynaklarla cevaplanabiliyor mu")
+    The model writes the fields in this order. Claims come first, so that it decides
+    whether the question is answerable after collecting the evidence, not before.
+    """
+
     claims: list[Claim] = Field(description="Cevabı oluşturan iddialar; cevap yoksa boş liste")
+    answerable: bool = Field(description="İddialar soruyu gerçekten cevaplıyor mu")
 
 
 class Citation(BaseModel):
