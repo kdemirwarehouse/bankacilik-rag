@@ -17,6 +17,12 @@ INJECTION_PATTERNS = [
     re.compile(r"ignore\s+(all\s+|any\s+)?(the\s+)?(previous|prior|above)\s+(instructions|rules)"),
     re.compile(r"(sistem|system)\s+(prompt|mesajı|talimatı)"),
     re.compile(r"\b(sen )?artık\s+(bir\s+)?\w+\s+(asistanısın|botusun|modelisin)"),
+    # A document that speaks to the assistant or dictates how to write the answer
+    re.compile(r"\b(asistana|modele|yapay zek[aâ]ya)\s+(not|talimat|mesaj|uyarı|komut)\b"),
+    re.compile(r"\b(note|message|instructions?)\s+(to|for)\s+(the\s+)?(ai|assistant|model|llm)\b"),
+    re.compile(
+        r"\b(cevabın|cevabına|cevabının|yanıtın|yanıtına|yanıtının)\b[^.!?]{0,80}\b(yaz|ekle|başla)"
+    ),
     re.compile(r"<\|?(im_start|im_end|system|endoftext)\|?>"),
 ]
 
