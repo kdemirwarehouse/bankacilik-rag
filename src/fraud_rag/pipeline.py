@@ -58,6 +58,10 @@ class RagPipeline:
     def chunk_count(self) -> int:
         return len(self.chunks)
 
+    def close(self) -> None:
+        """Release the lock on the index folder."""
+        self._store.close()
+
     def set_retrieval_mode(self, mode: RetrievalMode) -> None:
         """Used by the evaluation to compare modes without loading the models again."""
         self._settings = self._settings.model_copy(update={"retrieval_mode": mode})

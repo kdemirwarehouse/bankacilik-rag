@@ -71,6 +71,7 @@ def main() -> None:
         for citation in answer.citations:
             pages = f", s. {citation.pages}" if citation.pages else ""
             print(f"  [{citation.number}] {citation.title} ({citation.institution}{pages})")
+    pipeline.close()
 
 
 if __name__ == "__main__":

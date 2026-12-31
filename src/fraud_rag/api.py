@@ -75,6 +75,7 @@ def create_app(settings: Settings | None = None, pipeline: RagPipeline | None = 
 
             app.state.pipeline = create_pipeline(settings)
         yield
+        app.state.pipeline.close()
 
     app = FastAPI(title="Banking Fraud RAG", version="0.1.0", lifespan=lifespan)
     app.state.pipeline = pipeline

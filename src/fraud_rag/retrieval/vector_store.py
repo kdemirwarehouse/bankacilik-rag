@@ -53,6 +53,9 @@ class QdrantStore:
             embedding=_LangChainEmbeddings(embedder),
         )
 
+    def close(self) -> None:
+        self._client.close()
+
     def add(self, chunks: Sequence[Document]) -> None:
         # Chunk ids depend on the content, so writing the same chunk twice
         # overwrites it instead of creating a copy.

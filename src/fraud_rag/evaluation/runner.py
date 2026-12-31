@@ -37,6 +37,7 @@ def run_evaluation(settings: Settings, arguments: argparse.Namespace) -> None:
         summaries.append(row)
         results.append({"summary": row, "details": details})
 
+    pipeline.close()
     print(to_markdown(summaries))
     if arguments.output:
         save_results(arguments.output, results)

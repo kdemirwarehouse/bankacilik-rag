@@ -61,6 +61,8 @@ class VectorStore(SearchIndex, Protocol):
 
     def all_chunks(self) -> list[Document]: ...
 
+    def close(self) -> None: ...
+
 
 @runtime_checkable
 class Reranker(Protocol):
