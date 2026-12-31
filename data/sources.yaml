@@ -1,0 +1,132 @@
+# Official, publicly available publications. The files themselves are not part
+# of this repository; `fraud-rag download` fetches them into data/raw/.
+# `content_selector` is the CSS selector of the main text of an HTML page.
+accessed: 2026-12-31
+sources:
+  - id: tbb-fraud-guide-2022
+    title: Dolandırıcılık Eylemleri ve Korunma Yöntemleri
+    institution: TBB
+    published: "2022"
+    format: pdf
+    url: https://www.tbb.org.tr/sites/default/files/kitaplar/tbb-dolandiricilik-bilgilendirme-hakla-acik-edergi_0.pdf
+  - id: tbb-financial-safety-tips
+    title: Finansal Güvenliğinizi Artıracak Davranış Önerileri
+    institution: TBB
+    published: null
+    format: pdf
+    url: https://www.tbb.org.tr/sites/default/files/son-eklenenler/finansal_guvenliginizi_artiracak_davranis_onerileri.pdf
+  - id: tbb-social-engineering-workshop-2024
+    title: Sosyal Mühendislik Dolandırıcılığını Önleme Çalıştayı
+    institution: TBB
+    published: "2024-04-20"
+    format: html
+    content_selector: .page-body
+    url: https://www.tbb.org.tr/haberler/sosyal-muhendislik-dolandiriciligini-onleme-calistayi-duzenlendi
+  - id: bddk-phone-fraud-2010
+    title: "BDDK Basın Açıklaması 2010/21: Telefon Aracılığı ile Yapılan Dolandırıcılık"
+    institution: BDDK
+    published: "2010-05-28"
+    format: pdf
+    url: https://www.bddk.org.tr/Duyuru/EkGetir/383?ekId=391
+  - id: bddk-website-fraud-2011
+    title: "BDDK Basın Açıklaması 2011/17: İnternet Sitesi Aracılığı ile Yapılan Dolandırıcılık"
+    institution: BDDK
+    published: "2011-05-18"
+    format: pdf
+    url: https://www.bddk.org.tr/Duyuru/EkGetir/423?ekId=436
+  - id: bddk-impersonation-2013
+    title: "BDDK Basın Açıklaması 2013/27: Kamu Kuruluşlarının Adı Kullanılarak Yapılan Dolandırıcılık"
+    institution: BDDK
+    published: "2013-08-27"
+    format: pdf
+    url: https://www.bddk.org.tr/Duyuru/EkGetir/505?ekId=525
+  - id: bddk-identity-leak-2016
+    title: "BDDK Basın Açıklaması 2016/7: Kimlik Bilgilerinin İnternette Paylaşılması"
+    institution: BDDK
+    published: "2016-04-11"
+    format: pdf
+    url: https://www.bddk.org.tr/Duyuru/EkGetir/573?ekId=593
+  - id: bddk-pension-promotion-2017
+    title: "BDDK Basın Açıklaması 2017/3: Emekli Promosyonu Dolandırıcılığı Uyarısı"
+    institution: BDDK
+    published: "2017-03-17"
+    format: pdf
+    url: https://www.bddk.org.tr/Duyuru/EkGetir/581?ekId=601
+  - id: bddk-social-media-ads-2019
+    title: "BDDK Basın Açıklaması 21/01/2019: Sosyal Medyada Sahte Banka Reklamları"
+    institution: BDDK
+    published: "2019-01-21"
+    format: pdf
+    url: https://www.bddk.org.tr/Duyuru/EkGetir/636?ekId=657
+  - id: bddk-fake-websites-2020
+    title: "BDDK Basın Açıklaması 01/10/2020: Sahte İnternet Siteleri"
+    institution: BDDK
+    published: "2020-10-01"
+    format: pdf
+    url: https://www.bddk.org.tr/Duyuru/EkGetir/716?ekId=739
+  - id: bddk-caller-id-spoofing-2023
+    title: "BDDK Basın Açıklaması 10/11/2023: Dolandırıcılık Uyarısı"
+    institution: BDDK
+    published: "2023-11-10"
+    format: pdf
+    url: https://www.bddk.org.tr/Duyuru/EkGetir/2027?ekId=843
+  - id: bddk-staff-impersonation-2025
+    title: "BDDK Basın Duyurusu 06/01/2025: Dolandırıcılık Hakkında"
+    institution: BDDK
+    published: "2025-01-06"
+    format: pdf
+    url: https://www.bddk.org.tr/Duyuru/EkGetir/2097?ekId=865
+  - id: masak-rented-accounts-guide-2026
+    title: Kiralık Hesaplarla Mücadele Şüpheli İşlem Bildirimi Rehberi
+    institution: MASAK
+    published: "2026-10"
+    format: pdf
+    url: https://ms.hmb.gov.tr/uploads/sites/12/2026/10/KIRALIK-HESAP-SIB-REHBERI-2eda448ac6d123d7.pdf
+  - id: tcmb-siper-2022
+    title: Güvenlik Katman Servisi (SİPER) Basın Duyurusu (2022-50)
+    institution: TCMB
+    published: "2022-12-09"
+    format: html
+    content_selector: "#tcmbMainContent, .tcmb-content"
+    url: https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Duyurular/Basin/2022/DUY2022-50
+  - id: tcmb-fast-secure-payment-2024
+    title: FAST Güvenli Ödeme İşlemi Katman Servisi Basın Duyurusu (2024-32)
+    institution: TCMB
+    published: "2024-06-05"
+    format: html
+    content_selector: "#tcmbMainContent, .tcmb-content"
+    url: https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/duyurular/basin/2024/duy2024-32
+  - id: tcmb-fast-faq
+    title: FAST Sıkça Sorulan Sorular
+    institution: TCMB
+    published: null
+    format: html
+    content_selector: "#main"
+    url: https://fast.tcmb.gov.tr/wps/wcm/connect/fast/sikca%20sorulan%20sorular
+  - id: btk-cybercrime-report-2022
+    title: Dijitalleşen Dünyada Bilişim Suçları ve Mücadele Yöntemleri
+    institution: BTK
+    published: "2022"
+    format: pdf
+    url: https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/356f8e9d-b395-4111-80fe-be3aaacae4aa.pdf
+  - id: guvenliweb-vishing
+    title: Sesli Kimlik Avı Dolandırıcılığı (Voice Phishing) Nedir?
+    institution: BTK Güvenli Web
+    published: null
+    format: html
+    content_selector: ".main-article-content"
+    url: https://www.guvenliweb.org.tr/blog-detay/sesli-kimlik-avi-dolandiriciligi-voice-pshishing-nedir
+  - id: guvenliweb-internet-fraud
+    title: İnternet Dolandırıcılarına Geçit Vermeyin
+    institution: BTK Güvenli Web
+    published: null
+    format: html
+    content_selector: ".main-article-content"
+    url: https://www.guvenliweb.org.tr/haber-detay/internet-dolandiricilarina-gecit-vermeyin
+  - id: bddk-electronic-banking-regulation-2020
+    title: Bankaların Bilgi Sistemleri ve Elektronik Bankacılık Hizmetleri Hakkında Yönetmelik
+    institution: BDDK
+    published: "2020-03-15"
+    format: html
+    content_selector: ".Section1, .WordSection1"
+    url: https://www.resmigazete.gov.tr/eskiler/2020/03/20200315-10.htm
