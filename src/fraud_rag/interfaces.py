@@ -6,7 +6,7 @@ implementation can be replaced without touching the code that uses it.
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Protocol, runtime_checkable
 
 from langchain_core.documents import Document
 
@@ -43,6 +43,7 @@ class Embedder(Protocol):
     def embed_query(self, text: str) -> list[float]: ...
 
 
+@runtime_checkable
 class SearchIndex(Protocol):
     """Anything that returns the best matching chunks for a query."""
 
@@ -61,6 +62,7 @@ class VectorStore(SearchIndex, Protocol):
     def all_chunks(self) -> list[Document]: ...
 
 
+@runtime_checkable
 class Reranker(Protocol):
     def score(self, query: str, passages: Sequence[str]) -> list[float]: ...
 
