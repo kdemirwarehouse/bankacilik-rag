@@ -1,0 +1,98 @@
+[project]
+name = "fraud-rag"
+version = "0.1.0"
+description = "Turkish question answering over official banking fraud publications"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "langchain-core>=1.0,<2",
+    "langchain-ollama>=1.0,<2",
+    "langchain-qdrant>=1.0,<2",
+    "langchain-text-splitters>=1.0,<2",
+    "pydantic>=2.8,<3",
+    "pydantic-settings>=2.5",
+    "pypdfium2>=4.30",
+    "pyyaml>=6",
+    "qdrant-client>=1.12",
+    "rank-bm25>=0.2.2",
+    "truststore>=0.10",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+models = [
+    "langchain-huggingface>=1.0,<2",
+    "sentence-transformers>=5",
+    "torch>=2.6",
+]
+ui = ["streamlit>=1.40"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11",
+    "pre-commit>=3.8",
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.6",
+    "types-pyyaml",
+]
+
+[project.scripts]
+fraud-rag = "fraud_rag.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fraud_rag"]
+
+# GPU wheels on Windows, CPU wheels elsewhere (containers and CI have no GPU).
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cuda", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S", "N", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "scripts"]
+
+[[tool.mypy.overrides]]
+module = ["rank_bm25.*", "langchain_huggingface.*", "sentence_transformers.*", "torch.*", "streamlit.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["fraud_rag"]
+branch = true

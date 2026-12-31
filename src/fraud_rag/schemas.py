@@ -1,0 +1,59 @@
+"""Data shapes shared by the pipeline, the API and the user interface."""
+
+from pydantic import BaseModel, Field
+
+
+class Claim(BaseModel):
+    """One statement of the answer together with the passages that support it."""
+
+    text: str = Field(description="Tek bir iddia içeren, tam ve Türkçe bir cümle")
+    sources: list[int] = Field(description="İddiayı destekleyen kaynakların numaraları")
+
+
+class AnswerDraft(BaseModel):
+    """What the language model has to return. The schema makes citations mandatory."""
+
+    answerable: bool = Field(description="Soru yalnızca verilen kaynaklarla cevaplanabiliyor mu")
+    claims: list[Claim] = Field(description="Cevabı oluşturan iddialar; cevap yoksa boş liste")
+
+
+class Citation(BaseModel):
+    number: int
+    doc_id: str
+    title: str
+    institution: str
+    url: str
+    pages: str | None
+    section: str | None
+
+
+class RetrievedPassage(BaseModel):
+    """A passage that was given to the language model, with the score of every stage."""
+
+    number: int
+    doc_id: str
+    title: str
+    pages: str | None
+    section: str | None
+    text: str
+    scores: dict[str, float]
+
+
+class Answer(BaseModel):
+    question: str
+    answer: str
+    answered: bool
+    refusal_reason: str | None = None
+    citations: list[Citation] = []
+    passages: list[RetrievedPassage] = []
+    timings_ms: dict[str, float] = {}
+
+
+class IngestReport(BaseModel):
+    added: list[str] = []
+    updated: list[str] = []
+    unchanged: list[str] = []
+    duplicates: list[str] = []
+    missing: list[str] = []
+    failed: dict[str, str] = {}
+    chunk_count: int = 0
