@@ -14,7 +14,12 @@ from fraud_rag.privacy import mask_personal_data
 request_id: ContextVar[str | None] = ContextVar("request_id", default=None)
 _timings: ContextVar[dict[str, float] | None] = ContextVar("timings", default=None)
 
-_STANDARD_FIELDS = frozenset(vars(logging.makeLogRecord({}))) | {"message", "asctime", "taskName"}
+_STANDARD_FIELDS = frozenset(vars(logging.makeLogRecord({}))) | {
+    "message",
+    "asctime",
+    "taskName",
+    "color_message",  # added by uvicorn, a coloured copy of the message
+}
 
 
 class JsonFormatter(logging.Formatter):
