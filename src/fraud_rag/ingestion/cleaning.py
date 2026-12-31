@@ -24,6 +24,7 @@ HEADING_PATTERNS = [
 LIST_ITEM = re.compile(r"^([•▪‣*–-]|[a-zçğıöşü]\)|\(\d+\)|\d{1,2}[.)])\s*")
 SENTENCE_END = re.compile(r"[.!?:;…”\"]$")
 MAX_HEADING_LENGTH = 110
+MIN_REPETITIONS = 3
 
 
 def fix_characters(text: str) -> str:
@@ -39,10 +40,9 @@ def _line_key(line: str) -> str:
 
 def find_repeated_lines(pages: Sequence[str], min_share: float = 0.25) -> set[str]:
     """Lines that occur on many pages are running headers or footers."""
-    if len(pages) < 4:
-        return set()
     counts = Counter(key for page in pages for key in {_line_key(x) for x in page.split("\n")})
-    return {key for key, count in counts.items() if key and count >= len(pages) * min_share}
+    threshold = max(MIN_REPETITIONS, len(pages) * min_share)
+    return {key for key, count in counts.items() if key and count >= threshold}
 
 
 def is_heading(line: str) -> bool:
