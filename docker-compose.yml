@@ -1,0 +1,43 @@
+# Ports are published on 127.0.0.1 only: the API has no authentication.
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+
+  api:
+    build: .
+    environment:
+      FRAUD_RAG_HOST: 0.0.0.0
+      FRAUD_RAG_ALLOWED_HOSTS: '["127.0.0.1", "localhost", "api"]'
+      FRAUD_RAG_OLLAMA_URL: http://ollama:11434
+      FRAUD_RAG_DEVICE: cpu
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - documents:/app/data/raw
+      - index:/app/data/index
+      - models:/app/models
+    depends_on:
+      - ollama
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10m
+
+  ui:
+    build: .
+    command: streamlit run src/fraud_rag/ui/app.py --server.address=0.0.0.0 --server.headless=true
+    environment:
+      FRAUD_RAG_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      - api
+
+volumes:
+  ollama:
+  documents:
+  index:
+  models:

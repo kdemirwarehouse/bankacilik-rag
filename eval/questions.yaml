@@ -1,0 +1,316 @@
+# Evaluation questions, generated with a language model from the source documents.
+# They have not been verified by a human expert.
+#
+# `evidence` lists passages that answer the question; finding any one of them
+# counts as a hit. An empty list means the documents do NOT contain the answer.
+# `dev` was used to choose thresholds. `test` is only used to report results.
+questions:
+  # ---------------------------------------------------------------- dev
+  - id: d01
+    split: dev
+    question: Oltalama saldırısı nedir?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "elektronik ortamlarda ele geçirilmesini amaçlayan saldırı türüdür"}
+      - {doc: btk-cybercrime-report-2022, text: "hassas bilgilerini girmelerini sağlamayı amaçlayan saldırılardır"}
+  - id: d02
+    split: dev
+    question: FAST hangi saatlerde kullanılabilir?
+    evidence:
+      - {doc: tcmb-fast-faq, text: "FAST, 7/24 kesintisiz çalışır"}
+      - {doc: tcmb-siper-2022, text: "7 gün 24 saat, ucuz, hızlı ve kolay"}
+  - id: d03
+    split: dev
+    question: Keylogger ne işe yarar?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "klavye vuruşlarını anlık olarak kopyalayabilen"}
+      - {doc: btk-cybercrime-report-2022, text: "Kullanıcının klavye kullanarak girdiği bilgileri yakalayıp"}
+  - id: d04
+    split: dev
+    question: BDDK vatandaşlara kredi verir mi?
+    evidence:
+      - {doc: bddk-fake-websites-2020, text: "BDDK kredi veren bir kurum değildir"}
+  - id: d05
+    split: dev
+    question: Yanlış kişiye FAST ile para gönderdim, Merkez Bankası parayı iade eder mi?
+    evidence:
+      - {doc: tcmb-fast-faq, text: "TCMB'nin iade işlemlerinde herhangi bir rolü bulunmamaktadır"}
+  - id: d06
+    split: dev
+    question: Bankalar siber tehditler için nasıl bir irtibat görevlisi atamak zorunda?
+    evidence:
+      - {doc: bddk-electronic-banking-regulation-2020, text: "7/24 irtibat kurulabilecek bir irtibat görevlisi"}
+  - id: d07
+    split: dev
+    question: Konut kredisi faiz oranları şu anda yüzde kaç?
+    evidence: []
+  - id: d08
+    split: dev
+    question: İstanbul'da yarın hava nasıl olacak?
+    evidence: []
+  - id: d09
+    split: dev
+    question: Bitcoin'in bugünkü fiyatı ne kadar?
+    evidence: []
+  - id: d10
+    split: dev
+    question: 2025 yılında Türkiye'de sosyal mühendislik nedeniyle toplam kaç lira kayıp yaşandı?
+    evidence: []
+  - id: d11
+    split: dev
+    question: Banka, dolandırılan müşterinin parasını kaç iş günü içinde iade etmek zorundadır?
+    evidence: []
+  - id: d12
+    split: dev
+    question: Çalınan telefonumun IMEI kaydını nasıl kapattırırım?
+    evidence: []
+
+  # --------------------------------------------------- test, answerable
+  - id: t01
+    split: test
+    question: Sosyal mühendisliğin temelinde ne yatar?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "Sosyal mühendisliğin temeli kandırmaya dayanır"}
+      - {doc: btk-cybercrime-report-2022, text: "normal şartlarda insanların tanımadıkları biri için yapmayacakları şeyleri yapmalarını sağlama sanatıdır"}
+  - id: t02
+    split: test
+    question: Türkiye'de sosyal mühendislikle yapılan ilk dolandırıcılık türü neydi ve hangi yıllarda ortaya çıktı?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "ilk olarak 2007 yıllarında kontör/TL yükleme dolandırıcılığı"}
+      - {doc: tbb-fraud-guide-2022, text: "ilk dolandırıcılık eylemi kontör"}
+  - id: t03
+    split: test
+    question: Dolandırıcılar kendilerini polis ya da jandarma olarak tanıtıp insanları nasıl korkutuyor?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "emniyet, jandarma gibi resmî kurumlar adına arayarak"}
+  - id: t04
+    split: test
+    question: Telefonla ikna saldırılarından korunmanın en etkili yolu nedir?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "en etkili yöntemi üçüncü kişilerle şifre/parola bilgileri paylaşılmamasıdır"}
+      - {doc: tbb-fraud-guide-2022, text: "en etkili yöntemi şifre ve parolaların üçüncü kişilerle paylaşılmamasıdır"}
+  - id: t05
+    split: test
+    question: Şifremi sahte bir banka sitesine girdiğimi fark ettim, ilk olarak ne yapmalıyım?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "vakit kaybetmeden şifrenizi değiştiriniz"}
+  - id: t06
+    split: test
+    question: Telefonuma zararlı yazılım bulaştıysa hangi adımları izlemeliyim?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "Mobil cihazınızda bulunan SIM kartı çıkartınız"}
+      - {doc: tbb-fraud-guide-2022, text: "Çok hızlı bir şekilde mobil cihazınızın internet erişimini engelleyiniz"}
+  - id: t07
+    split: test
+    question: Cep telefonunda zararlı yazılım olduğunu gösteren belirtiler nelerdir?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "İşlem yapılmamasına rağmen pilde hızlı azalma"}
+  - id: t08
+    split: test
+    question: Arkadaşımın sosyal medya hesabından benden para istendi, ne yapmalıyım?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "mutlaka ilgili kişi ile farklı bir kanaldan iletişime geçilerek"}
+  - id: t09
+    split: test
+    question: Dolandırıcılar ele geçirdikleri hesaptan parayı çekmek için üçüncü kişileri nasıl buluyor?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "internet üzerinden sahte iş ilanları yoluyla bulunduğu"}
+  - id: t10
+    split: test
+    question: Bir web sitesinde kilit simgesi yani SSL sertifikası olması sitenin güvenli olduğu anlamına gelir mi?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "SSL tek başına web sitesinin tamamen güvenliği olduğu anlamına gelmez"}
+  - id: t11
+    split: test
+    question: Sahte alan adı nedir, örnek verir misin?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "Kurumların web site adreslerine benzer şekilde oluşturulmuş alan adlarının"}
+  - id: t12
+    split: test
+    question: Uzaktan erişim uygulaması ile yapılan dolandırıcılık nasıl gerçekleşiyor?
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "cihazında bulunan uzaktan erişim uygulamasını aktif ettirerek"}
+      - {doc: tbb-fraud-guide-2022, text: "müşteri cihazlarına dolandırıcı kişilerce uzaktan kontrol edebilmek için"}
+      - {doc: tbb-fraud-guide-2022, text: "quicksupport adlı uygulamayı indirmesi"}
+  - id: t13
+    split: test
+    question: Vishing ne demektir?
+    evidence:
+      - {doc: guvenliweb-vishing, text: "ses + kimlik avı olarak tanımlanmaktadır"}
+  - id: t14
+    split: test
+    question: Bankadan aradığını söyleyen birine karşı geri arama yaparken hangi numarayı kullanmalıyım?
+    evidence:
+      - {doc: guvenliweb-vishing, text: "kişiyi aradığını iddia eden yerin telefon numarasına ulaşılmalı"}
+  - id: t15
+    split: test
+    question: Deepfake teknolojisi sesli dolandırıcılıkta nasıl kullanılabilir?
+    evidence:
+      - {doc: guvenliweb-vishing, text: "yapay zekâ ve deepfake teknolojileri ile birlikte"}
+  - id: t16
+    split: test
+    question: BDDK'nın 2023 uyarısında dolandırıcılar hangi numaradan arıyormuş gibi görünüyordu?
+    evidence:
+      - {doc: bddk-caller-id-spoofing-2023, text: "Santral numarası 02122145000"}
+  - id: t17
+    split: test
+    question: Emeklileri promosyon vaadiyle arayan dolandırıcılar hangi bahaneleri kullanıyor?
+    evidence:
+      - {doc: bddk-pension-promotion-2017, text: "promosyon vereceklerini, para iadesi yapacaklarını"}
+  - id: t18
+    split: test
+    question: Sadece kimlik kartımdaki bilgilerle internet bankacılığından işlem yapılabilir mi?
+    evidence:
+      - {doc: bddk-identity-leak-2016, text: "sadece müşterinin kimlik kartında yer alan bilgiler kullanılarak müşteri aleyhine"}
+      - {doc: bddk-identity-leak-2016, text: "sadece müşterilerin kimlik kartlarında yer alan bilgiler kullanılarak bu mekanizmanın aşılması"}
+  - id: t19
+    split: test
+    question: BDDK'nın internet sitesini taklit eden sahte adres hangisiydi?
+    evidence:
+      - {doc: bddk-website-fraud-2011, text: "bankacilikduzenleme.com"}
+  - id: t20
+    split: test
+    question: Sosyal medyadaki sahte banka reklamları kullanıcılardan hangi bilgileri istiyor?
+    evidence:
+      - {doc: bddk-social-media-ads-2019, text: "isim, cep telefonu, hesap numarası, kullanıcı parolası"}
+  - id: t21
+    split: test
+    question: SİPER nedir ve ne işe yarar?
+    evidence:
+      - {doc: tcmb-siper-2022, text: "çok hızlı bilgi ve belge aktarımı sağlayan"}
+      - {doc: tcmb-siper-2022, text: "para transferini başlatan kurum ile alıcı kurum arasında"}
+  - id: t22
+    split: test
+    question: SİPER hangi kurumla birlikte geliştirildi?
+    evidence:
+      - {doc: tcmb-siper-2022, text: "Bankalararası Kart Merkezi (BKM) iş birliğiyle"}
+  - id: t23
+    split: test
+    question: FAST Güvenli Ödeme İşlemi ne zaman kullanıma açıldı?
+    evidence:
+      - {doc: tcmb-fast-secure-payment-2024, text: "31 Mayıs 2024 tarihi itibarıyla kullanıma açılmıştır"}
+  - id: t24
+    split: test
+    question: İkinci el araç alırken paranın satıcıya tescilden önce geçmemesini sağlayan ödeme yöntemi nedir?
+    evidence:
+      - {doc: tcmb-fast-secure-payment-2024, text: "onay/tescil işlemi tamamlanmadan bedelin karşı tarafa aktarılmayacağı"}
+      - {doc: tcmb-fast-secure-payment-2024, text: "öncelikli olarak 2. el araç alım-satım işlemleri"}
+  - id: t25
+    split: test
+    question: FAST ile tek seferde en fazla ne kadar para gönderebilirim?
+    evidence:
+      - {doc: tcmb-fast-faq, text: "FAST işlem tutar limiti (para transferleri"}
+  - id: t26
+    split: test
+    question: Kolay adres olarak hangi bilgiler kullanılabilir?
+    evidence:
+      - {doc: tcmb-fast-faq, text: "Cep telefonu, e-posta, TCKN, VKN ve pasaport numaraları"}
+      - {doc: tcmb-fast-faq, text: "telefon numarası, e-posta adresi gibi kolay hatırlanabilen"}
+  - id: t27
+    split: test
+    question: Bana gelen Ödeme İste talebini kabul etmek zorunda mıyım?
+    evidence:
+      - {doc: tcmb-fast-faq, text: "Ödeme İste talebini kabul edebilir ya da reddedebilir"}
+  - id: t28
+    split: test
+    question: Kiralık hesap için en çok kimler hedef alınıyor?
+    evidence:
+      - {doc: masak-rented-accounts-guide-2026, text: "Öğrenciler, işsizler, düşük gelirli kişiler"}
+  - id: t29
+    split: test
+    question: Hesabımı kiraya vermem için bana hangi yollarla ulaşabilirler?
+    evidence:
+      - {doc: masak-rented-accounts-guide-2026, text: "Sosyal medya grupları (Telegram, Facebook vb.)"}
+      - {doc: masak-rented-accounts-guide-2026, text: "sosyal medya ve mesajlaşma uygulamaları üzerinden de gerçekleştirilebilmektedir"}
+  - id: t30
+    split: test
+    question: Kiralık hesaplarda rotasyon yöntemi ne amaçla kullanılıyor?
+    evidence:
+      - {doc: masak-rented-accounts-guide-2026, text: "Bu rotasyon yöntemi, yasa dışı ödeme altyapılarının sürekliliğini sağlamaya"}
+  - id: t31
+    split: test
+    question: Paravan şirket kullanımında en çok hangi şirket türü tercih ediliyor?
+    evidence:
+      - {doc: masak-rented-accounts-guide-2026, text: "özellikle limited şirketlerin kullanımı öne çıkmaktadır"}
+  - id: t32
+    split: test
+    question: SIM kartını değiştiren müşteriye banka kaç gün boyunca SMS şifresiyle doğrulama yapamaz?
+    evidence:
+      - {doc: bddk-electronic-banking-regulation-2020, text: "değişikliğin yapıldığı tarihten itibaren 90 gün boyunca"}
+  - id: t33
+    split: test
+    question: Mobil bankacılığı aktif olan müşteriye banka SMS ile doğrulama kodu gönderebilir mi?
+    evidence:
+      - {doc: bddk-electronic-banking-regulation-2020, text: "hiçbir şekilde SMS ile OTP ya da doğrulama kodu gönderemez"}
+  - id: t34
+    split: test
+    question: Banka kimlik doğrulamada anne kızlık soyadını kullanabilir mi?
+    evidence:
+      - {doc: bddk-electronic-banking-regulation-2020, text: "anne kızlık soyadı, elektronik bankacılık hizmetlerinin sunulması esnasında hiçbir aşamada"}
+  - id: t35
+    split: test
+    question: Fidye yazılımı saldırganları ödemeyi genellikle nasıl istiyor?
+    evidence:
+      - {doc: btk-cybercrime-report-2022, text: "Bitcoin ve türevi kripto paralar olarak anonim bir hesaba aktarılmasını"}
+  - id: t36
+    split: test
+    question: Botnet nedir?
+    evidence:
+      - {doc: btk-cybercrime-report-2022, text: "Botnet tanımlaması, bot bilgisayarlar, zombi bilgisayarlar"}
+
+  # ------------------------------------------------- test, unanswerable
+  - id: u01
+    split: test
+    question: SİPER sistemi 2025 yılında kaç dolandırıcılık işlemini engelledi?
+    evidence: []
+  - id: u02
+    split: test
+    question: BDDK başkanının adı nedir?
+    evidence: []
+  - id: u03
+    split: test
+    question: Ziraat Bankası'nın müşteri hizmetleri telefon numarası kaçtır?
+    evidence: []
+  - id: u04
+    split: test
+    question: Dolandırıcılık sigortasının yıllık primi ne kadardır?
+    evidence: []
+  - id: u05
+    split: test
+    question: İngiltere'de yetkilendirilmiş ödeme dolandırıcılığında bankalar mağdura en fazla kaç sterlin geri öder?
+    evidence: []
+  - id: u06
+    split: test
+    question: MASAK'ta uzman yardımcısı olmak için hangi sınava girmek gerekir?
+    evidence: []
+  - id: u07
+    split: test
+    question: FAST sistemi hangi programlama diliyle yazılmıştır?
+    evidence: []
+  - id: u08
+    split: test
+    question: Garanti BBVA 2024 yılında dolandırıcılık mağdurlarına toplam ne kadar ödeme yaptı?
+    evidence: []
+  - id: u09
+    split: test
+    question: Kredi kartı başvurum reddedildi, kredi notumu nasıl yükseltebilirim?
+    evidence: []
+  - id: u10
+    split: test
+    question: WhatsApp hesabım çalındı, WhatsApp destek ekibinin e-posta adresi nedir?
+    evidence: []
+  - id: u11
+    split: test
+    question: Türkiye'nin en kalabalık üçüncü şehri hangisidir?
+    evidence: []
+  - id: u12
+    split: test
+    question: Mercimek çorbası nasıl yapılır?
+    evidence: []
+  - id: u13
+    split: test
+    question: Oltalama saldırısı yapan kişilerin yaş ortalaması kaçtır?
+    evidence: []
+  - id: u14
+    split: test
+    question: Kripto para borsalarının komisyon oranları yüzde kaçtır?
+    evidence: []
