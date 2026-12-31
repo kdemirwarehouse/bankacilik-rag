@@ -1,4 +1,5 @@
 import pytest
+from langsmith.utils import tracing_is_enabled
 from pydantic import ValidationError
 
 from fraud_rag.config import Settings
@@ -23,3 +24,7 @@ def test_index_settings_change_the_collection() -> None:
     assert make_settings(chunk_size=500).collection_name != default.collection_name
     other_model = make_settings(embedding_model="intfloat/multilingual-e5-base")
     assert other_model.collection_name != default.collection_name
+
+
+def test_external_tracing_is_disabled() -> None:
+    assert not tracing_is_enabled()

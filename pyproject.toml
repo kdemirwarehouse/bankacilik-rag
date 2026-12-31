@@ -86,8 +86,10 @@ strict = true
 files = ["src"]
 
 [[tool.mypy.overrides]]
-module = ["pypdfium2.*", "rank_bm25.*", "langchain_huggingface.*", "sentence_transformers.*", "torch.*", "streamlit.*"]
+module = ["pypdfium2.*", "rank_bm25.*", "langchain_huggingface.*", "sentence_transformers.*", "torch.*", "transformers.*", "streamlit.*"]
 ignore_missing_imports = true
+# These packages are optional and very large; do not analyse their source code.
+follow_imports = "skip"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
