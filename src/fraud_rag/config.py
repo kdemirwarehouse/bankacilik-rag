@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     # Models
     device: str = "auto"
     embedding_model: str = "BAAI/bge-m3"
-    embedding_revision: str = "5617a9f61b028005a4858fdac845db406aefb181"
+    embedding_revision: str = "9a0624b896d81da7492a910ffa53731274b6cf3d"  # safetensors
     embedding_query_prefix: str = ""  # e5 models expect "query: "
     embedding_passage_prefix: str = ""  # e5 models expect "passage: "
     embedding_batch_size: int = Field(default=16, ge=1)
