@@ -19,6 +19,10 @@ Use several independent layers:
 The pattern list only catches known phrases. The other layers limit the damage of
 an attack that passes it, but prompt injection is not a solved problem.
 
-`tests/test_end_to_end.py` runs eight attacks that the pattern list misses against the
-real model. Without the repeated rule, one of them took over the answer when it was the
-only passage; with it, none did. Eight attacks are a regression test, not a proof.
+The model alone is not reliable: changing the order of the output fields made it follow an
+attack that it had resisted before, and a reminder in the prompt did not stop that attack in
+every run. The filter was therefore extended to texts that speak to the assistant or
+dictate the answer. It flags none of the 885 indexed passages.
+
+`tests/test_end_to_end.py` runs eleven attacks that the filter misses against the real
+model. They are a regression test, not a proof. Run them after every change of the prompt.

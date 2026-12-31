@@ -117,23 +117,25 @@ Complete answers, chunk size 1200:
 
 | Retrieval | Correct refusal | Wrong refusal | Cites evidence | Latency p50 | Latency p95 |
 | --- | --- | --- | --- | --- | --- |
-| Vector | 100% | 25% | 72% | 2.2 s | 5.7 s |
-| Hybrid | 100% | 17% | 75% | 2.9 s | 6.3 s |
-| **Hybrid + reranker** | 100% | 11% | 89% | 3.0 s | 6.8 s |
+| Vector | 100% | 14% | 81% | 3.4 s | 5.9 s |
+| Hybrid | 100% | 19% | 72% | 2.7 s | 6.9 s |
+| **Hybrid + reranker** | 100% | 14% | 86% | 3.4 s | 6.8 s |
 
 - *Correct refusal*: unanswerable questions that were refused. *Wrong refusal*: answerable
   questions that were refused. *Cites evidence*: the answer cites a passage that contains
   the expected information.
 - The reranker brings the only clear improvement in retrieval. Hybrid search alone is not
   better than vector search on these questions.
+- In complete answers the gain is small: vector search and the default mode refuse equally
+  often, and the default cites the evidence for two more questions.
 - No metric here checks the wording of an answer. See the limitations.
 
 ## Limitations
 
-- **An answer can be wrong although its citation is valid.** Asked for the fake address that
-  imitated the BDDK website, the system finds the right document but quotes the *real*
-  address. Asked how fraudsters find third parties to withdraw money, it cites the right
-  passage but leaves out the answer (fake job offers).
+- **An answer can be wrong or incomplete although its citation is valid.** Asked how
+  fraudsters find third parties to withdraw money, the system cites the right passage but
+  leaves out the answer (fake job offers). In another answer it quotes a payment limit from
+  a 2024 press release that a newer document contradicts.
 - **It sometimes refuses although the answer is there.** It does not answer for how many days
   a bank may not use SMS codes after a SIM change, although the passage with "90 days" is
   ranked first.
@@ -149,7 +151,8 @@ Complete answers, chunk size 1200:
 ## Security
 
 - Passages that address the assistant are removed before generation, and the prompt
-  treats document text as data. See [ADR 0005](docs/adr/0005-untrusted-documents.md).
+  treats document text as data. This lowers the risk of prompt injection but does not
+  remove it. See [ADR 0005](docs/adr/0005-untrusted-documents.md).
 - Question length is limited, and `/ingest` accepts no paths or uploads.
 - IBAN, card, phone, identity numbers and e-mail addresses are masked in the logs.
 

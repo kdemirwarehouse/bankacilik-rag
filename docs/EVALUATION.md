@@ -65,31 +65,39 @@ model can still refuse afterwards. Twelve questions are few for choosing a thres
 
 | Retrieval | Correct refusal | Wrong refusal | Cites evidence | Latency p50 | Latency p95 |
 | --- | --- | --- | --- | --- | --- |
-| Vector | 100% | 25% | 72% | 2.2 s | 5.7 s |
-| Hybrid | 100% | 17% | 75% | 2.9 s | 6.3 s |
-| **Hybrid + reranker** | 100% | 11% | 89% | 3.0 s | 6.8 s |
+| Vector | 100% | 14% | 81% | 3.4 s | 5.9 s |
+| Hybrid | 100% | 19% | 72% | 2.7 s | 6.9 s |
+| **Hybrid + reranker** | 100% | 14% | 86% | 3.4 s | 6.8 s |
 
 13 of the 14 unanswerable questions were refused by the first gate, before the language
 model was called, and one by the model. Most of them are clearly off-topic; questions
 closer to the documents are likely to be harder.
 
-### One change after the first test run
-In the first version the model wrote `answerable` before the claims. It sometimes returned
-`answerable: true` with an empty list of claims, and it refused 3 of the 6 answerable `dev`
-questions. Now the claims come first. That reduced wrong refusals on `dev` from 3 to 0, so
-the change was kept. The problem was noticed in the output of the first test run, so the
-test set was not completely untouched. Results of the first version:
+### Changes after the first test run
+The prompt was changed twice after the first test run, so the test set was not completely
+untouched. Both changes were chosen on the `dev` questions, not on test results.
 
-| Retrieval | Correct refusal | Wrong refusal | Cites evidence | Latency p50 | Latency p95 |
-| --- | --- | --- | --- | --- | --- |
-| Vector | 100% | 25% | 69% | 2.3 s | 6.3 s |
-| Hybrid | 100% | 31% | 61% | 2.4 s | 7.5 s |
-| **Hybrid + reranker** | 100% | 11% | 86% | 3.0 s | 7.7 s |
+1. In the first version the model wrote `answerable` before the claims. It sometimes
+   returned `true` without any claim and refused 3 of the 6 answerable `dev` questions.
+   With the claims first it refused none of them.
+2. That change made the model follow an injection attack that it had resisted before. Three
+   wordings of a reminder after the passages were compared on the `dev` questions and eight
+   attacks. The chosen one had no wrong refusals; a longer one refused 3 of 6 answerable
+   questions. The injection filter was extended as well, see
+   [ADR 0005](adr/0005-untrusted-documents.md). The filter flags no indexed passage, so it
+   does not change these results.
 
-With the reranker the number of wrong refusals on the test set did not change: three
-questions were fixed (t23, t27, t35) and three others are now refused (t10, t31, t32).
-Hybrid search without a
-reranker improved clearly, vector search only by one question.
+Wrong refusals / cites evidence on the test questions (correct refusal is 100% everywhere):
+
+| Version | Hybrid + reranker | Hybrid | Vector |
+| --- | --- | --- | --- |
+| 1. decision before claims | 11% / 86% | 31% / 61% | 25% / 69% |
+| 2. claims before decision | 11% / 89% | 17% / 75% | 25% / 72% |
+| 3. plus reminder after the passages (current) | 14% / 86% | 19% / 72% | 14% / 81% |
+
+In the default mode the versions differ by one question, so none is clearly better. Vector
+search gained most from the changes and is now only two questions behind the default mode in
+"cites evidence", although its retrieval metrics are clearly lower. The current version was kept because it resists injection better.
 
 ### Weak answers
 The numbers above do not measure whether the text of an answer is correct. Reading the
@@ -97,11 +105,11 @@ answers of the default configuration showed these problems:
 
 | Question | Problem |
 | --- | --- |
-| t19: which fake address imitated the BDDK website? | quotes the real address; counted as "cites evidence" |
 | t09: how do fraudsters find third parties? | says that they are used, not how they are found |
+| t24: payment method for used cars | adds the 2 million TL limit of 2024; a newer source says 5 million |
 | t03: how do fraudsters posing as police scare people? | garbled sentence |
-| t17: pretexts used against pensioners | mixes in pretexts from other documents |
-| t32: days without SMS codes after a SIM change | refused, although the passage is ranked first |
+| t06: steps after a malware infection | starts with the symptoms instead of the steps |
+| t01, t19, t23, t25, t32 | refused, although a passage with the answer is ranked first |
 
 ## Reproduce
 ```bash
