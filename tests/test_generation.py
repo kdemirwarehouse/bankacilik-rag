@@ -5,7 +5,12 @@ from langchain_core.documents import Document
 from langchain_core.exceptions import OutputParserException
 from langchain_core.language_models.fake_chat_models import FakeListChatModel
 
-from fraud_rag.generation.citations import build_citations, keep_supported_claims, render_answer
+from fraud_rag.generation.citations import (
+    build_citations,
+    keep_claims_with_known_numbers,
+    keep_supported_claims,
+    render_answer,
+)
 from fraud_rag.generation.generator import ChainAnswerGenerator
 from fraud_rag.generation.prompt import format_passages
 from fraud_rag.generation.safety import contains_injection, remove_suspicious_passages
@@ -46,6 +51,25 @@ def test_invented_sources_and_unsupported_claims_are_dropped() -> None:
     claims = keep_supported_claims(draft, passage_count=2)
     assert claims == [Claim(text="Doğru.", sources=[2])]
     assert render_answer(claims) == "Doğru. [2]"
+
+
+@pytest.mark.parametrize(
+    ("text", "is_kept"),
+    [
+        ("İşlem 72 saat sonra yapılır.", True),
+        ("İşlem 48 saat sonra yapılır.", False),
+        ("Limit 300.000 TL.", True),
+        ("Limit 300 TL.", False),  # part of another number
+        ("2023 yılında 72 saattir.", True),  # the year is in the question
+        ("Kaynak 2024 tarihlidir.", True),  # the publication date
+        ("Sayı içermeyen cümle.", True),
+    ],
+)
+def test_numbers_have_to_be_in_the_source(make_chunk: MakeChunk, text: str, is_kept: bool) -> None:
+    passages = [make_chunk("a", "En az 72 saat; limit 300.000 TL."), make_chunk("b", "48 saat")]
+    claims = [Claim(text=text, sources=[1])]
+    kept = keep_claims_with_known_numbers(claims, "2023 yılında kaç saat?", passages)
+    assert kept == (claims if is_kept else [])
 
 
 def test_citation_links_to_the_page(make_chunk: MakeChunk) -> None:

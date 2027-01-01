@@ -92,6 +92,7 @@ def evaluate_answers(
                 "answerable": question.answerable,
                 "answered": answer.answered,
                 "refusal_reason": answer.refusal_reason,
+                "retried": answer.retried,
                 "cites_evidence": any(question.is_hit_text(p.doc_id, p.text) for p in cited_texts),
                 "fact_coverage": question.fact_coverage(answer.answer) if answer.answered else 0.0,
                 "answer": answer.answer,

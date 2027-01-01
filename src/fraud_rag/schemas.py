@@ -48,6 +48,8 @@ class Answer(BaseModel):
     answer: str
     answered: bool
     refusal_reason: str | None = None
+    # True when the model refused first and was asked again with fewer passages
+    retried: bool = False
     citations: list[Citation] = []
     passages: list[RetrievedPassage] = []
     timings_ms: dict[str, float] = {}

@@ -2,19 +2,25 @@
 
 import logging
 import threading
+from collections.abc import Sequence
 
 from langchain_core.documents import Document
 from langchain_core.exceptions import OutputParserException
 
 from fraud_rag.config import RetrievalMode, Settings
-from fraud_rag.generation.citations import build_citations, keep_supported_claims, render_answer
+from fraud_rag.generation.citations import (
+    build_citations,
+    keep_claims_with_known_numbers,
+    keep_supported_claims,
+    render_answer,
+)
 from fraud_rag.generation.safety import remove_suspicious_passages
 from fraud_rag.ingestion.service import ingest_documents
 from fraud_rag.interfaces import AnswerGenerator, Reranker, SearchFilter, VectorStore
 from fraud_rag.observability import collect_timings, timed_step
 from fraud_rag.retrieval.keyword_index import BM25Index
 from fraud_rag.retrieval.retriever import SCORES_KEY, HybridRetriever
-from fraud_rag.schemas import Answer, IngestReport, RetrievedPassage
+from fraud_rag.schemas import Answer, Claim, IngestReport, RetrievedPassage
 
 logger = logging.getLogger(__name__)
 
@@ -85,6 +91,7 @@ class RagPipeline:
                 "question": question,
                 "answered": answer.answered,
                 "refusal_reason": answer.refusal_reason,
+                "retried": answer.retried,
                 "cited_documents": [citation.doc_id for citation in answer.citations],
                 "timings_ms": timings,
             },
@@ -107,29 +114,53 @@ class RagPipeline:
         if not self._is_relevant(passages):
             return self._refuse(question, passages, "low_relevance")
 
-        try:
-            with timed_step("generate"):
-                draft = self._generator.generate(question, passages)
-        except OutputParserException:
-            logger.warning("the model returned an invalid answer")
-            return self._refuse(question, passages, "invalid_model_output")
-
-        # Second gate: the model says that the passages do not contain the answer.
-        if not draft.answerable:
-            return self._refuse(question, passages, "not_in_documents")
-
-        # Third gate: an answer without a valid source is not shown.
-        claims = keep_supported_claims(draft, len(passages))
-        if not claims:
-            return self._refuse(question, passages, "no_valid_citation")
+        claims, reason = self._generate(question, passages, "generate")
+        retried = reason is not None and self._deserves_retry(passages)
+        if retried:
+            # The best passages come first, so the source numbers stay the same.
+            best = passages[: self._settings.retry_passage_count]
+            claims, reason = self._generate(question, best, "generate_retry")
+            # With so little context the model is more likely to invent or count numbers.
+            if claims:
+                claims = keep_claims_with_known_numbers(claims, question, best)
+                reason = None if claims else "unsupported_number"
+        if reason is not None:
+            return self._refuse(question, passages, reason, retried)
 
         return Answer(
             question=question,
             answer=render_answer(claims),
             answered=True,
+            retried=retried,
             citations=build_citations(claims, passages),
             passages=_describe(passages),
         )
+
+    def _generate(
+        self, question: str, passages: Sequence[Document], step: str
+    ) -> tuple[list[Claim], str | None]:
+        """Return the supported claims, or no claims and the reason for refusing."""
+        try:
+            with timed_step(step):
+                draft = self._generator.generate(question, passages)
+        except OutputParserException:
+            logger.warning("the model returned an invalid answer")
+            return [], "invalid_model_output"
+
+        # Second gate: the model says that the passages do not contain the answer.
+        if not draft.answerable:
+            return [], "not_in_documents"
+
+        # Third gate: an answer without a valid source is not shown.
+        claims = keep_supported_claims(draft, len(passages))
+        return claims, None if claims else "no_valid_citation"
+
+    def _deserves_retry(self, passages: Sequence[Document]) -> bool:
+        """Only the reranker score is reliable enough to doubt a refusal of the model."""
+        minimum = self._settings.retry_min_rerank_score
+        if minimum is None or self._settings.retrieval_mode is not RetrievalMode.HYBRID_RERANK:
+            return False
+        return bool(passages[0].metadata[SCORES_KEY]["rerank"] >= minimum)
 
     def _is_relevant(self, passages: list[Document]) -> bool:
         if self._settings.retrieval_mode is RetrievalMode.HYBRID_RERANK:
@@ -140,12 +171,15 @@ class RagPipeline:
         return max(scores, default=0.0) >= minimum
 
     @staticmethod
-    def _refuse(question: str, passages: list[Document], reason: str) -> Answer:
+    def _refuse(
+        question: str, passages: list[Document], reason: str, retried: bool = False
+    ) -> Answer:
         return Answer(
             question=question,
             answer=REFUSAL_TEXT,
             answered=False,
             refusal_reason=reason,
+            retried=retried,
             passages=_describe(passages),
         )
 

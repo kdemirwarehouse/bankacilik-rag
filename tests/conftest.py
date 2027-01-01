@@ -59,6 +59,7 @@ class FakeGenerator:
 
     def __init__(self) -> None:
         self.draft = AnswerDraft(answerable=True, claims=[Claim(text="Bir iddia.", sources=[1])])
+        self.first_draft: AnswerDraft | None = None  # used for the first call only
         self.error: Exception | None = None
         self.calls: list[tuple[str, list[Document]]] = []
 
@@ -66,6 +67,8 @@ class FakeGenerator:
         self.calls.append((question, list(passages)))
         if self.error:
             raise self.error
+        if self.first_draft and len(self.calls) == 1:
+            return self.first_draft
         return self.draft
 
 
@@ -76,7 +79,12 @@ def settings(tmp_path: Path) -> Settings:
     (raw_dir / "phishing.html").write_text(PHISHING_HTML, encoding="utf-8")
     (raw_dir / "accounts.html").write_text(ACCOUNTS_HTML, encoding="utf-8")
     entries = [
-        {"id": "phishing", "title": "Oltalama Rehberi", "institution": "TBB"},
+        {
+            "id": "phishing",
+            "title": "Oltalama Rehberi",
+            "institution": "TBB",
+            "published": "2010-05-28",
+        },
         {"id": "accounts", "title": "Hesap Rehberi", "institution": "MASAK"},
     ]
     for entry in entries:
