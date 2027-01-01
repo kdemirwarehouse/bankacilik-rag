@@ -1,6 +1,6 @@
 # Banking Fraud RAG
 
-[![CI](https://github.com/kdemirwarehouse/bankacilik-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/kdemirwarehouse/bankacilik-rag/actions/workflows/ci.yml)
+[![CI](https://github.com/kdemirwarehouse/banking-fraud-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/kdemirwarehouse/banking-fraud-rag/actions/workflows/ci.yml)
 
 Question answering in Turkish over 20 official Turkish publications about banking
 fraud, with a focus on social engineering and authorised payment scams.
