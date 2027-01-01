@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pypdfium2 as pdfium
 import pytest
+from pydantic import ValidationError
 
 from fraud_rag.ingestion.loaders import EmptyDocumentError, load_document
 from fraud_rag.ingestion.sources import Source, load_sources
@@ -54,3 +55,9 @@ def test_duplicate_source_ids_are_rejected(tmp_path: Path) -> None:
     path.write_text(f"sources: [{entry}, {entry}]", encoding="utf-8")
     with pytest.raises(ValueError, match="Duplicate"):
         load_sources(path)
+
+
+@pytest.mark.parametrize("published", ["ekim 2022", "2022-13", "2022-02-30", ""])
+def test_invalid_publication_date_is_rejected(published: str) -> None:
+    with pytest.raises(ValidationError):
+        make_source(published=published)
