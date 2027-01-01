@@ -87,6 +87,17 @@ def test_changed_document_replaces_the_old_one(pipeline: RagPipeline, settings: 
     assert "SİM kart" in texts[0]
 
 
+def test_corrected_date_reaches_the_index(pipeline: RagPipeline, settings: Settings) -> None:
+    before = pipeline.chunk_count
+    text = settings.sources_file.read_text(encoding="utf-8")
+    settings.sources_file.write_text(text.replace("2010-05-28", "2011-06-29"), encoding="utf-8")
+    report = pipeline.ingest()
+    assert (report.updated, report.unchanged) == (["phishing"], ["accounts"])
+    assert pipeline.chunk_count == before
+    assert pipeline.ask(QUESTION).citations[0].published == "2011-06-29"
+    assert pipeline.ingest().updated == []
+
+
 def test_duplicate_missing_and_broken_files_are_reported(
     empty_pipeline: RagPipeline, settings: Settings
 ) -> None:

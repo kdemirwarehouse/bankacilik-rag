@@ -15,10 +15,12 @@ logger = logging.getLogger(__name__)
 def ingest_documents(settings: Settings, store: VectorStore) -> IngestReport:
     """Index new and changed documents; skip those that are already indexed.
 
-    A document is recognised by the hash of its file, not by its name.
+    A document is recognised by the hash of its file, not by its name. It is indexed again
+    when its title, date or link was corrected in the source list.
     """
     report = IngestReport()
     indexed = store.document_hashes()
+    metadata = {chunk.metadata["doc_id"]: chunk.metadata for chunk in store.all_chunks()}
 
     for source in load_sources(settings.sources_file):
         path = source.file_path(settings.raw_dir)
@@ -28,9 +30,10 @@ def ingest_documents(settings: Settings, store: VectorStore) -> IngestReport:
 
         content_hash = hash_file(path)
         if indexed.get(source.id) == content_hash:
-            report.unchanged.append(source.id)
-            continue
-        if content_hash in indexed.values():
+            if source.citation_metadata.items() <= metadata[source.id].items():
+                report.unchanged.append(source.id)
+                continue
+        elif content_hash in indexed.values():
             report.duplicates.append(source.id)
             continue
 

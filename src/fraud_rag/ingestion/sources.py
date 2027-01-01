@@ -18,6 +18,16 @@ class Source(BaseModel):
     url: HttpUrl
     content_selector: str | None = None
 
+    @property
+    def citation_metadata(self) -> dict[str, str | None]:
+        """Stored with every chunk and shown next to an answer."""
+        return {
+            "title": self.title,
+            "institution": self.institution,
+            "published": self.published,
+            "url": str(self.url),
+        }
+
     def file_path(self, raw_dir: Path) -> Path:
         return raw_dir / f"{self.id}.{self.format}"
 
