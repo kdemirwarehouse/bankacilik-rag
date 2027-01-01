@@ -2,25 +2,44 @@
 
 [![CI](https://github.com/kdemirwarehouse/banking-fraud-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/kdemirwarehouse/banking-fraud-rag/actions/workflows/ci.yml)
 
-Question answering in Turkish over 20 official Turkish publications about banking
-fraud, with a focus on social engineering and authorised payment scams.
+![Answer with dated sources and passage scores](docs/images/answer.png)
 
-- Every answer cites its source document and page.
-- The system says "Bilmiyorum" (I don't know) when the documents do not contain the answer.
-- Everything runs locally. No API keys, and questions never leave the machine.
+Answers questions in Turkish about banking fraud, using only 20 official publications of
+Turkish authorities and the banks association. Every sentence cites its source with page and
+publication date, and the system says "Bilmiyorum" (I don't know) when the documents do not
+contain the answer. All models run locally: no API keys, and questions never leave the machine.
+
+## Results at a glance
+
+Default configuration, measured on 60 test questions (36 with an answer in the documents, 24 without):
+
+| | |
+| --- | --- |
+| Passage with the answer among the first five | 36 of 36 |
+| Questions without an answer that were refused | 23 of 24 (21 of 24 in an earlier run) |
+| Questions with an answer that were wrongly refused | 2 of 36 |
+| Expected facts that appear in the answers | 81% |
 
 ## Example
 
-```text
-$ uv run fraud-rag ask "SİPER hangi kurumla birlikte geliştirildi?"
-Güvenlik Katmanlama Servisi (SİPER) Bankalararası Kart Merkezi (BKM) iş birliğiyle yerli ve
-milli kaynaklarla geliştirilmiştir. [1][2][3]
-  [1] Güvenlik Katman Servisi (SİPER) Basın Duyurusu (2022-50) (TCMB)
-  ...
+The first question is "Which promises do fake bank advertisements on social media make?", the
+second one asks for a soup recipe. The output is unedited:
 
-$ uv run fraud-rag ask "Mercimek çorbası nasıl yapılır?"
+```text
+$ fraud-rag ask "Sosyal medyadaki sahte banka reklamlarında hangi vaatler kullanılıyor?"
+Sosyal medyadaki sahte banka reklamlarında kredi kartı ücret iadesi vaat ediliyor. [1]
+Sahte kampanyalarda kredi kartı puan kazanma vaat ediliyor. [1]
+Hediye çekilişlere katılım vaat ediliyor. [1]
+Sahte banka kampanyalarına katılım vaat ediliyor. [1]
+Sahte kampanyalarda kolay kredi kullanımı vaat ediliyor. [1]
+Not: Bu cevabın dayandığı en yeni kaynağın tarihi: 21.01.2019. Bilgi değişmiş olabilir; güncel durumu ilgili kurumdan doğrulayın.
+  [1] BDDK Basın Açıklaması 21/01/2019: Sosyal Medyada Sahte Banka Reklamları (BDDK, 21.01.2019, s. 1)
+
+$ fraud-rag ask "Mercimek çorbası nasıl yapılır?"
 Bilmiyorum. Bu sorunun cevabı elimdeki belgelerde bulunmuyor.
 ```
+
+The note ("Not") warns that the newest source of the answer is more than five years old.
 
 ## Architecture
 
@@ -98,7 +117,8 @@ line runs as a non-root user; **the complete stack with models has not been test
 
 ## Results
 
-Measured on 50 test questions: 36 with an answer in the documents and 14 without.
+Measured on 60 test questions: 36 with an answer in the documents and 24 without. Ten of
+the 24 are hard: close to the topic of a document that does not contain the answer.
 **The questions were generated with a language model and have not been verified by a
 human expert.** Details and per-question output: [docs/EVALUATION.md](docs/EVALUATION.md).
 
@@ -115,38 +135,60 @@ Retrieval on the 36 answerable questions:
 
 Complete answers, chunk size 1200:
 
-| Retrieval | Correct refusal | Wrong refusal | Cites evidence | Latency p50 | Latency p95 |
-| --- | --- | --- | --- | --- | --- |
-| Vector | 100% | 14% | 81% | 3.4 s | 5.9 s |
-| Hybrid | 100% | 19% | 72% | 2.7 s | 6.9 s |
-| **Hybrid + reranker** | 100% | 14% | 86% | 3.4 s | 6.8 s |
+| Retrieval | Refused, easy | Refused, hard | Wrong refusals | Cites evidence | Expected facts | All facts | Latency p50 | Latency p95 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Vector | 14/14 | 8/10 | 7/36 | 28/36 | 70% | 24/36 | 2.6 s | 5.9 s |
+| Hybrid | 14/14 | 9/10 | 9/36 | 25/36 | 57% | 19/36 | 1.8 s | 7.2 s |
+| **Hybrid + reranker** | 14/14 | 9/10 | 2/36 | 34/36 | 81% | 28/36 | 3.4 s | 6.4 s |
 
-- *Correct refusal*: unanswerable questions that were refused. *Wrong refusal*: answerable
+- *Refused*: unanswerable questions that were refused. *Wrong refusals*: answerable
   questions that were refused. *Cites evidence*: the answer cites a passage that contains
   the expected information.
-- The reranker brings the only clear improvement in retrieval. Hybrid search alone is not
-  better than vector search on these questions.
-- In complete answers the gain is small: vector search and the default mode refuse equally
-  often, and the default cites the evidence for two more questions.
-- No metric here checks the wording of an answer. See the limitations.
+- *Expected facts*: average share of the facts, such as a number, date or name, that a correct
+  answer has to mention and that were found in the answer. *All facts*: questions with every fact.
+- The reranker brings the only clear improvement in retrieval, and its mode also gives the best
+  answers. Hybrid search alone is not better than vector search on these questions.
+- The model does not answer exactly the same in every run. Two runs differed in 2 of 60 decisions
+  per mode, so small differences between rows mean little.
+
+## Design decisions
+
+| Decision | Reason | Record |
+| --- | --- | --- |
+| Qdrant in local mode | metadata filters without running a server | [0001](docs/adr/0001-vector-store.md) |
+| Local open models | no API keys, fits into 8 GB of GPU memory | [0002](docs/adr/0002-models.md) |
+| Hybrid search, then a reranker | keyword search adds candidates, the reranker sorts them | [0003](docs/adr/0003-hybrid-retrieval.md) |
+| Refusal decided in code | a wrong answer is worse than no answer | [0004](docs/adr/0004-refusal-and-citations.md) |
+| Documents are untrusted input | a passage can contain instructions for the model | [0005](docs/adr/0005-untrusted-documents.md) |
 
 ## Limitations
 
-- **An answer can be wrong or incomplete although its citation is valid.** Asked how
-  fraudsters find third parties to withdraw money, the system cites the right passage but
-  leaves out the answer (fake job offers). In another answer it quotes a payment limit from
-  a 2024 press release that a newer document contradicts.
+- **An answer can be wrong or incomplete although its citation is valid.** Asked which address
+  imitated the BDDK website, the system gives the real address. Asked how fraudsters find third
+  parties to withdraw money, it cites the right passage but leaves out the answer (fake job
+  offers). In another answer it quotes a payment limit from a 2024 press release that a newer
+  document contradicts.
 - **It sometimes refuses although the answer is there.** It does not answer for how many days
   a bank may not use SMS codes after a SIM change, although the passage with "90 days" is
-  ranked first.
+  ranked first. A second attempt with fewer passages was tried and
+  [rejected](docs/EVALUATION.md#rejected-a-second-attempt-after-a-refusal).
+- The expected facts are compared as text. They find missing information, not every wrong sentence.
 - Answers of the small local model are sometimes clumsy or repetitive Turkish.
-- The evaluation set is small: one question changes a result by 2 to 7 points.
+- The evaluation set is small: one question changes a result by 3 to 10 points.
 - A valid citation shows which passage was used, not that the sentence is correct.
-- Some sources are more than ten years old, and two disagree on a payment limit.
+- Some sources are more than ten years old, and two disagree on a payment limit. An answer gets a
+  note when its newest source is older than five years, but not when a source has no date.
 - The API has no authentication and handles one question at a time. It listens on
   `127.0.0.1` by default and should stay there.
 - This is not legal or financial advice. If you are a victim of fraud, contact your bank
   and the police.
+
+## Next steps
+
+- Have a person with domain knowledge check the questions and the expected facts.
+- Check with an entailment model whether a cited passage really supports the sentence.
+- Measure questions of real users, which are worded less like the documents.
+- Test the complete Docker stack with models.
 
 ## Security
 
