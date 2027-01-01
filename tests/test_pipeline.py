@@ -166,6 +166,17 @@ def test_citations_are_checked_in_the_second_attempt(
     assert retrying_pipeline.ask(QUESTION).refusal_reason == "no_valid_citation"
 
 
+def test_second_attempt_can_be_switched_off(
+    settings: Settings, store: QdrantStore, generator: FakeGenerator
+) -> None:
+    changes = {"retry_after_refusal": False, "retry_min_rerank_score": 0.0}
+    pipeline = RagPipeline(settings.model_copy(update=changes), store, FakeReranker(), generator)
+    pipeline.ingest()
+    generator.draft = REFUSAL
+    assert not pipeline.ask(QUESTION).retried
+    assert len(generator.calls) == 1
+
+
 def test_invented_number_in_the_second_attempt_is_refused(
     retrying_pipeline: RagPipeline, generator: FakeGenerator
 ) -> None:

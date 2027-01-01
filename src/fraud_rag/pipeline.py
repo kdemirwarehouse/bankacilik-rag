@@ -165,10 +165,12 @@ class RagPipeline:
 
     def _deserves_retry(self, passages: Sequence[Document]) -> bool:
         """Only the reranker score is reliable enough to doubt a refusal of the model."""
-        minimum = self._settings.retry_min_rerank_score
-        if minimum is None or self._settings.retrieval_mode is not RetrievalMode.HYBRID_RERANK:
+        settings = self._settings
+        if not settings.retry_after_refusal:
             return False
-        return bool(passages[0].metadata[SCORES_KEY]["rerank"] >= minimum)
+        if settings.retrieval_mode is not RetrievalMode.HYBRID_RERANK:
+            return False
+        return bool(passages[0].metadata[SCORES_KEY]["rerank"] >= settings.retry_min_rerank_score)
 
     def _is_relevant(self, passages: list[Document]) -> bool:
         if self._settings.retrieval_mode is RetrievalMode.HYBRID_RERANK:

@@ -54,9 +54,9 @@ class Settings(BaseSettings):
     min_vector_score: float = Field(default=0.6, ge=0, le=1)
 
     # When the model refuses although the best passage scores at least this much, it is
-    # asked once more with only the best passages. None switches the second attempt off.
-    # Chosen on the dev questions as well.
-    retry_min_rerank_score: float | None = Field(default=0.9, ge=0, le=1)
+    # asked once more with only the best passages. Chosen on the dev questions as well.
+    retry_after_refusal: bool = True
+    retry_min_rerank_score: float = Field(default=0.9, ge=0, le=1)
     retry_passage_count: int = Field(default=1, ge=1, le=5)
 
     # An answer gets a note when even its newest source is older than this.
