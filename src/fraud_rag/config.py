@@ -59,6 +59,9 @@ class Settings(BaseSettings):
     retry_min_rerank_score: float | None = Field(default=0.9, ge=0, le=1)
     retry_passage_count: int = Field(default=1, ge=1, le=5)
 
+    # An answer gets a note when even its newest source is older than this.
+    max_source_age_years: int = Field(default=5, ge=1)
+
     # API
     host: str = "127.0.0.1"
     port: int = 8000

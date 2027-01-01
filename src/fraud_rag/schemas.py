@@ -26,6 +26,7 @@ class Citation(BaseModel):
     doc_id: str
     title: str
     institution: str
+    published: str | None
     url: str
     pages: str | None
     section: str | None
@@ -37,6 +38,7 @@ class RetrievedPassage(BaseModel):
     number: int
     doc_id: str
     title: str
+    published: str | None
     pages: str | None
     section: str | None
     text: str
@@ -50,6 +52,8 @@ class Answer(BaseModel):
     refusal_reason: str | None = None
     # True when the model refused first and was asked again with fewer passages
     retried: bool = False
+    # Warns that even the newest cited source is old
+    notice: str | None = None
     citations: list[Citation] = []
     passages: list[RetrievedPassage] = []
     timings_ms: dict[str, float] = {}

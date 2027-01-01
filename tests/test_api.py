@@ -26,7 +26,10 @@ def test_health(client: TestClient) -> None:
 def test_ask(client: TestClient) -> None:
     response = client.post("/ask", json={"question": "Oltalama dolandırıcılık yöntemi"})
     assert response.status_code == 200
-    assert response.json()["citations"][0]["number"] == 1
+    body = response.json()
+    assert body["citations"][0]["number"] == 1
+    assert body["citations"][0]["published"] == "2010-05-28"
+    assert "28.05.2010" in body["notice"]
 
 
 @pytest.mark.parametrize("question", ["", "  a ", "x" * 501, "\n\n\n\n"])

@@ -183,3 +183,23 @@ def test_suspicious_passages_are_not_used_in_the_second_attempt(
     assert retrying_pipeline.ask(QUESTION).retried
     texts = [passage.page_content for _, passages in generator.calls for passage in passages]
     assert all("yok say" not in text for text in texts)
+
+
+def test_answer_from_an_old_source_gets_a_notice(
+    pipeline: RagPipeline, settings: Settings, store: QdrantStore, generator: FakeGenerator
+) -> None:
+    answer = pipeline.ask(QUESTION)
+    assert answer.citations[0].published == answer.passages[0].published == "2010-05-28"
+    assert answer.notice is not None
+    assert "28.05.2010" in answer.notice
+
+    patient = settings.model_copy(update={"max_source_age_years": 100})
+    assert RagPipeline(patient, store, FakeReranker(), generator).ask(QUESTION).notice is None
+
+
+def test_refusal_and_undated_source_get_no_notice(
+    pipeline: RagPipeline, generator: FakeGenerator
+) -> None:
+    assert pipeline.ask("Kiralık hesap", SearchFilter(institution="MASAK")).notice is None
+    generator.draft = REFUSAL
+    assert pipeline.ask(QUESTION).notice is None

@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from fraud_rag.config import RetrievalMode, get_settings
+from fraud_rag.dates import format_date
 from fraud_rag.observability import configure_logging
 
 
@@ -68,9 +69,12 @@ def main() -> None:
     else:
         answer = pipeline.ask(arguments.question)
         print(answer.answer)
+        if answer.notice:
+            print(f"Not: {answer.notice}")
         for citation in answer.citations:
             pages = f", s. {citation.pages}" if citation.pages else ""
-            print(f"  [{citation.number}] {citation.title} ({citation.institution}{pages})")
+            details = f"{citation.institution}, {format_date(citation.published)}{pages}"
+            print(f"  [{citation.number}] {citation.title} ({details})")
     pipeline.close()
 
 

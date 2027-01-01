@@ -53,6 +53,7 @@ def build_citations(claims: Sequence[Claim], passages: Sequence[Document]) -> li
                 doc_id=metadata["doc_id"],
                 title=metadata["title"],
                 institution=metadata["institution"],
+                published=metadata["published"],
                 url=link_to_page(metadata["url"], metadata["pages"]),
                 pages=metadata["pages"],
                 section=metadata["section"],
