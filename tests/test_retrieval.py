@@ -71,6 +71,16 @@ def test_vector_store_filters_and_deletes(store: QdrantStore, make_chunk: MakeCh
     assert store.document_hashes() == {"b": "hash"}
 
 
+def test_empty_filter_value_matches_nothing_in_both_indexes(
+    store: QdrantStore, make_chunk: MakeChunk
+) -> None:
+    chunks = [make_chunk("00000000-0000-0000-0000-000000000001", "kiralık hesap")]
+    store.add(chunks)
+    search_filter = SearchFilter(institution="")
+    assert store.search("kiralık hesap", 5, search_filter) == []
+    assert BM25Index(chunks).search("kiralık hesap", 5, search_filter) == []
+
+
 def test_adding_the_same_chunk_twice_keeps_one(store: QdrantStore, make_chunk: MakeChunk) -> None:
     chunk = make_chunk("00000000-0000-0000-0000-000000000001")
     store.add([chunk])
