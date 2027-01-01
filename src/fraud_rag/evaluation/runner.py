@@ -12,7 +12,7 @@ from fraud_rag.evaluation.dataset import (
     find_missing_evidence,
     load_questions,
 )
-from fraud_rag.evaluation.metrics import mean_reciprocal_rank, percentile, rate, recall_at
+from fraud_rag.evaluation.metrics import mean, mean_reciprocal_rank, percentile, rate, recall_at
 from fraud_rag.factory import create_pipeline
 from fraud_rag.observability import collect_timings
 from fraud_rag.pipeline import RagPipeline
@@ -93,6 +93,7 @@ def evaluate_answers(
                 "answered": answer.answered,
                 "refusal_reason": answer.refusal_reason,
                 "cites_evidence": any(question.is_hit_text(p.doc_id, p.text) for p in cited_texts),
+                "fact_coverage": question.fact_coverage(answer.answer) if answer.answered else 0.0,
                 "answer": answer.answer,
                 "citations": [f"{c.doc_id} p.{c.pages}" for c in answer.citations],
                 "latency_ms": answer.timings_ms["total"],
@@ -108,6 +109,8 @@ def evaluate_answers(
         "correct_refusal": round(rate([not d["answered"] for d in unanswerable]), 3),
         "wrong_refusal": round(rate([not d["answered"] for d in answerable]), 3),
         "cites_evidence": round(rate([d["cites_evidence"] for d in answerable]), 3),
+        "fact_coverage": round(mean([d["fact_coverage"] for d in answerable]), 3),
+        "all_facts": round(rate([d["fact_coverage"] == 1 for d in answerable]), 3),
         "latency_p50_ms": round(percentile(latencies, 0.5)),
         "latency_p95_ms": round(percentile(latencies, 0.95)),
     }
