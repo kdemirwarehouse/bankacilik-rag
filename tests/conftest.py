@@ -59,7 +59,6 @@ class FakeGenerator:
 
     def __init__(self) -> None:
         self.draft = AnswerDraft(answerable=True, claims=[Claim(text="Bir iddia.", sources=[1])])
-        self.first_draft: AnswerDraft | None = None  # used for the first call only
         self.error: Exception | None = None
         self.calls: list[tuple[str, list[Document]]] = []
 
@@ -67,8 +66,6 @@ class FakeGenerator:
         self.calls.append((question, list(passages)))
         if self.error:
             raise self.error
-        if self.first_draft and len(self.calls) == 1:
-            return self.first_draft
         return self.draft
 
 

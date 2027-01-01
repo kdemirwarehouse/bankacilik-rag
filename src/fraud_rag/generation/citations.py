@@ -1,13 +1,10 @@
 """Checks the citations of a draft and renders the final answer text."""
 
-import re
 from collections.abc import Sequence
 
 from langchain_core.documents import Document
 
 from fraud_rag.schemas import AnswerDraft, Citation, Claim
-
-NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
 
 def keep_supported_claims(draft: AnswerDraft, passage_count: int) -> list[Claim]:
@@ -18,20 +15,6 @@ def keep_supported_claims(draft: AnswerDraft, passage_count: int) -> list[Claim]
         if numbers and claim.text.strip():
             supported.append(Claim(text=claim.text.strip(), sources=numbers))
     return supported
-
-
-def keep_claims_with_known_numbers(
-    claims: Sequence[Claim], question: str, passages: Sequence[Document]
-) -> list[Claim]:
-    """Drop claims with a number that is neither in their sources nor in the question."""
-    kept = []
-    for claim in claims:
-        cited = [passages[number - 1] for number in claim.sources]
-        known = [question, *(passage.page_content for passage in cited)]
-        known += [passage.metadata.get("published") or "" for passage in cited]
-        if set(NUMBER.findall(claim.text)) <= set(NUMBER.findall(" ".join(known))):
-            kept.append(claim)
-    return kept
 
 
 def render_answer(claims: Sequence[Claim]) -> str:

@@ -50,8 +50,6 @@ class Answer(BaseModel):
     answer: str
     answered: bool
     refusal_reason: str | None = None
-    # True when the model refused first and was asked again with fewer passages
-    retried: bool = False
     # Warns that even the newest cited source is old
     notice: str | None = None
     citations: list[Citation] = []
