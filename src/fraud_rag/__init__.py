@@ -6,3 +6,5 @@ import os
 # contain personal data, so tracing stays off even if the machine enables it.
 os.environ["LANGSMITH_TRACING"] = "false"
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
+
+__version__ = "0.2.0"

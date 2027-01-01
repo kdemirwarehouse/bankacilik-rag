@@ -1,4 +1,6 @@
+import tomllib
 from collections.abc import Iterator
+from pathlib import Path
 
 import httpx
 import pytest
@@ -85,3 +87,8 @@ def test_request_id_is_returned(client: TestClient) -> None:
 
 def test_unknown_hosts_are_rejected(client: TestClient) -> None:
     assert client.get("/health", headers={"Host": "evil.example"}).status_code == 400
+
+
+def test_api_and_package_have_the_same_version(client: TestClient) -> None:
+    project = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert client.get("/openapi.json").json()["info"]["version"] == project["version"]
