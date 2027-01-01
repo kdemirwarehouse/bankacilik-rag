@@ -76,7 +76,12 @@ def settings(tmp_path: Path) -> Settings:
     (raw_dir / "phishing.html").write_text(PHISHING_HTML, encoding="utf-8")
     (raw_dir / "accounts.html").write_text(ACCOUNTS_HTML, encoding="utf-8")
     entries = [
-        {"id": "phishing", "title": "Oltalama Rehberi", "institution": "TBB"},
+        {
+            "id": "phishing",
+            "title": "Oltalama Rehberi",
+            "institution": "TBB",
+            "published": "2010-05-28",
+        },
         {"id": "accounts", "title": "Hesap Rehberi", "institution": "MASAK"},
     ]
     for entry in entries:

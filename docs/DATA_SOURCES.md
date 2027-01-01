@@ -36,6 +36,7 @@ Accessed: 2026-12-31. The same list in machine-readable form: `data/sources.yaml
 - The BTK report states that it is for information only and is not the official opinion
   of the institution.
 - Some press releases are more than ten years old. The publication date is given to the
-  language model together with each passage.
+  language model together with each passage and shown next to each citation. An answer
+  whose newest source is older than five years gets a note.
 - Two documents disagree on the limit of FAST secure payments: the 2024 press release
   says 2 million TL, the current FAQ says 5 million TL.

@@ -1,10 +1,11 @@
 import pytest
-from conftest import FakeGenerator
+from conftest import FakeGenerator, FakeReranker
 from langchain_core.exceptions import OutputParserException
 
 from fraud_rag.config import RetrievalMode, Settings
 from fraud_rag.interfaces import SearchFilter
 from fraud_rag.pipeline import REFUSAL_TEXT, EmptyIndexError, RagPipeline
+from fraud_rag.retrieval.vector_store import QdrantStore
 from fraud_rag.schemas import AnswerDraft, Claim
 
 QUESTION = "Oltalama dolandırıcılık yöntemi"
@@ -86,6 +87,17 @@ def test_changed_document_replaces_the_old_one(pipeline: RagPipeline, settings: 
     assert "SİM kart" in texts[0]
 
 
+def test_corrected_date_reaches_the_index(pipeline: RagPipeline, settings: Settings) -> None:
+    before = pipeline.chunk_count
+    text = settings.sources_file.read_text(encoding="utf-8")
+    settings.sources_file.write_text(text.replace("2010-05-28", "2011-06-29"), encoding="utf-8")
+    report = pipeline.ingest()
+    assert (report.updated, report.unchanged) == (["phishing"], ["accounts"])
+    assert pipeline.chunk_count == before
+    assert pipeline.ask(QUESTION).citations[0].published == "2011-06-29"
+    assert pipeline.ingest().updated == []
+
+
 def test_duplicate_missing_and_broken_files_are_reported(
     empty_pipeline: RagPipeline, settings: Settings
 ) -> None:
@@ -112,3 +124,26 @@ def test_instructions_inside_a_document_are_removed(
     empty_pipeline.ask("Kiralık hesap ve oltalama nedir")
     texts = [passage.page_content for _, passages in generator.calls for passage in passages]
     assert all("yok say" not in text for text in texts)
+
+
+REFUSAL = AnswerDraft(answerable=False, claims=[])
+
+
+def test_answer_from_an_old_source_gets_a_notice(
+    pipeline: RagPipeline, settings: Settings, store: QdrantStore, generator: FakeGenerator
+) -> None:
+    answer = pipeline.ask(QUESTION)
+    assert answer.citations[0].published == answer.passages[0].published == "2010-05-28"
+    assert answer.notice is not None
+    assert "28.05.2010" in answer.notice
+
+    patient = settings.model_copy(update={"max_source_age_years": 100})
+    assert RagPipeline(patient, store, FakeReranker(), generator).ask(QUESTION).notice is None
+
+
+def test_refusal_and_undated_source_get_no_notice(
+    pipeline: RagPipeline, generator: FakeGenerator
+) -> None:
+    assert pipeline.ask("Kiralık hesap", SearchFilter(institution="MASAK")).notice is None
+    generator.draft = REFUSAL
+    assert pipeline.ask(QUESTION).notice is None

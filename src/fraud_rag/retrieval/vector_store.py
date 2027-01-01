@@ -33,7 +33,9 @@ def _to_qdrant_filter(search_filter: SearchFilter | None) -> models.Filter | Non
     if search_filter is None:
         return None
     wanted = {"institution": search_filter.institution, "doc_id": search_filter.doc_id}
-    conditions = [_field_equals(field, value) for field, value in wanted.items() if value]
+    conditions = [
+        _field_equals(field, value) for field, value in wanted.items() if value is not None
+    ]
     return models.Filter(must=list(conditions)) if conditions else None
 
 

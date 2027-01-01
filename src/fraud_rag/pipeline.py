@@ -2,12 +2,18 @@
 
 import logging
 import threading
+from datetime import date
 
 from langchain_core.documents import Document
 from langchain_core.exceptions import OutputParserException
 
 from fraud_rag.config import RetrievalMode, Settings
-from fraud_rag.generation.citations import build_citations, keep_supported_claims, render_answer
+from fraud_rag.dates import find_age_notice
+from fraud_rag.generation.citations import (
+    build_citations,
+    keep_supported_claims,
+    render_answer,
+)
 from fraud_rag.generation.safety import remove_suspicious_passages
 from fraud_rag.ingestion.service import ingest_documents
 from fraud_rag.interfaces import AnswerGenerator, Reranker, SearchFilter, VectorStore
@@ -123,11 +129,17 @@ class RagPipeline:
         if not claims:
             return self._refuse(question, passages, "no_valid_citation")
 
+        citations = build_citations(claims, passages)
         return Answer(
             question=question,
             answer=render_answer(claims),
             answered=True,
-            citations=build_citations(claims, passages),
+            notice=find_age_notice(
+                [citation.published for citation in citations],
+                self._settings.max_source_age_years,
+                date.today(),
+            ),
+            citations=citations,
             passages=_describe(passages),
         )
 
@@ -156,6 +168,7 @@ def _describe(passages: list[Document]) -> list[RetrievedPassage]:
             number=number,
             doc_id=passage.metadata["doc_id"],
             title=passage.metadata["title"],
+            published=passage.metadata["published"],
             pages=passage.metadata["pages"],
             section=passage.metadata["section"],
             text=passage.page_content,

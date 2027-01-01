@@ -30,6 +30,8 @@ class EvaluationQuestion(BaseModel):
     split: Literal["dev", "test"]
     question: str
     evidence: list[Evidence]
+    # Each fact is a list of accepted spellings
+    expected_facts: list[list[str]] = []
 
     @property
     def answerable(self) -> bool:
@@ -40,6 +42,16 @@ class EvaluationQuestion(BaseModel):
 
     def is_hit_text(self, doc_id: str, text: str) -> bool:
         return any(evidence.is_in(doc_id, text) for evidence in self.evidence)
+
+    def fact_coverage(self, answer: str) -> float:
+        """Share of the expected facts that the answer mentions."""
+        found = [any(_mentions(answer, fact) for fact in facts) for facts in self.expected_facts]
+        return sum(found) / len(found) if found else 0.0
+
+
+def _mentions(text: str, fact: str) -> bool:
+    """Turkish adds suffixes, so a fact has to match the start of a word, not all of it."""
+    return re.search(rf"(?<!\w){re.escape(normalize(fact))}", normalize(text)) is not None
 
 
 def load_questions(path: Path, split: str) -> list[EvaluationQuestion]:

@@ -6,6 +6,8 @@ from typing import Any
 import httpx
 import streamlit as st
 
+from fraud_rag.dates import format_date
+
 API_URL = os.environ.get("FRAUD_RAG_API_URL", "http://127.0.0.1:8000")
 TIMEOUT_SECONDS = 180
 ALL_INSTITUTIONS = "Tüm kurumlar"
@@ -15,10 +17,10 @@ EXAMPLES = [
     "Kiralık hesap için en çok kimler hedef alınıyor?",
 ]
 STAGE_NAMES = {
+    "rerank": "Reranker",
     "vector": "Vektör",
     "bm25": "BM25",
     "rrf": "RRF",
-    "rerank": "Reranker",
 }
 
 
@@ -43,35 +45,75 @@ def escape_markdown(text: str) -> str:
     return text
 
 
+def describe_source(source: dict[str, Any]) -> str:
+    """Date and pages, the two things needed to judge and to find a source."""
+    pages = f" · s. {source['pages']}" if source["pages"] else ""
+    return f"{format_date(source['published'])}{pages}"
+
+
 def show_answer(result: dict[str, Any]) -> None:
+    st.subheader("Cevap")
     if not result["answered"]:
         st.warning(result["answer"])
-    else:
+        return
+    with st.container(border=True):
         for line in result["answer"].splitlines():
-            st.markdown(f"- {escape_markdown(line)}")
+            st.markdown(escape_markdown(line))
+    if result["notice"]:
+        st.warning(escape_markdown(result["notice"]), icon=":material/history:")
 
-    if result["citations"]:
-        st.subheader("Kaynaklar")
+
+def show_citations(result: dict[str, Any]) -> None:
+    st.subheader("Kaynaklar")
+    if not result["citations"]:
+        st.caption("Bu soru için kaynak gösterilmedi.")
     for citation in result["citations"]:
-        pages = f", s. {citation['pages']}" if citation["pages"] else ""
-        label = escape_markdown(f"{citation['title']} ({citation['institution']}{pages})")
-        st.markdown(f"**{citation['number']}.** [{label}]({citation['url']})")
+        with st.container(border=True):
+            title = escape_markdown(citation["title"])
+            st.markdown(f"**[{citation['number']}]** [{title}]({citation['url']})")
+            institution = escape_markdown(citation["institution"])
+            st.caption(f"{institution} · {describe_source(citation)}")
 
 
 def show_passages(result: dict[str, Any]) -> None:
-    timings = ", ".join(f"{name} {value:.0f} ms" for name, value in result["timings_ms"].items())
-    with st.expander(f"Bulunan parçalar ve skorları ({len(result['passages'])})"):
-        st.caption(f"Süreler: {timings}")
-        for passage in result["passages"]:
-            pages = f", s. {passage['pages']}" if passage["pages"] else ""
-            st.markdown(f"**{passage['number']}. {escape_markdown(passage['title'])}{pages}**")
-            scores = passage["scores"].items()
-            st.caption(" · ".join(f"{STAGE_NAMES[stage]}: {score:.3f}" for stage, score in scores))
+    passages = result["passages"]
+    if not passages:
+        return
+    st.subheader("Bulunan parçalar")
+    rows = [
+        {
+            "No": passage["number"],
+            "Belge": passage["title"],
+            "Tarih": format_date(passage["published"]),
+            "Sayfa": passage["pages"] or "-",
+            **{name: passage["scores"].get(stage) for stage, name in STAGE_NAMES.items()},
+        }
+        for passage in passages
+    ]
+    columns: dict[str, Any] = {
+        name: st.column_config.NumberColumn(format="%.3f") for name in STAGE_NAMES.values()
+    }
+    columns["Reranker"] = st.column_config.ProgressColumn(
+        format="%.3f",
+        min_value=0,
+        max_value=1,
+        help="1'e yakın skor, parçanın soruyla daha ilgili bulunduğunu gösterir",
+    )
+    st.dataframe(rows, column_config=columns, hide_index=True, width="stretch")
+
+    with st.expander("Parça metinleri"):
+        for passage in passages:
+            st.markdown(f"**{passage['number']}. {escape_markdown(passage['title'])}**")
+            st.caption(describe_source(passage))
             st.text(passage["text"])
+    total = result["timings_ms"]["total"] / 1000
+    st.caption(f"Toplam süre: {total:.1f} sn")
 
 
 def main() -> None:
-    st.set_page_config(page_title="Bankacılık Dolandırıcılığı Asistanı", page_icon="🛡️")
+    st.set_page_config(
+        page_title="Bankacılık Dolandırıcılığı Asistanı", page_icon="🛡️", layout="wide"
+    )
     st.title("Bankacılık Dolandırıcılığı Asistanı")
     st.caption(
         "Yalnızca resmi yayınlara dayanarak cevap verir. Bilgilendirme amaçlıdır; "
@@ -105,7 +147,11 @@ def main() -> None:
     with st.spinner("Belgeler aranıyor..."):
         result = call_api("POST", "/ask", json=body)
     if result:
-        show_answer(result)
+        answer_column, source_column = st.columns([3, 2], gap="large")
+        with answer_column:
+            show_answer(result)
+        with source_column:
+            show_citations(result)
         show_passages(result)
 
 

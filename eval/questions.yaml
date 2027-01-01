@@ -3,40 +3,49 @@
 #
 # `evidence` lists passages that answer the question; finding any one of them
 # counts as a hit. An empty list means the documents do NOT contain the answer.
-# `dev` was used to choose thresholds. `test` is only used to report results.
+# `expected_facts` lists what a correct answer has to mention. Each fact is a list of
+# accepted spellings; one of them has to appear at the start of a word. The facts were
+# written from the documents, without looking at answers of the system.
+# `dev` is used to choose thresholds and prompts. `test` is only used to report results.
 questions:
   # ---------------------------------------------------------------- dev
   - id: d01
     split: dev
     question: Oltalama saldırısı nedir?
+    expected_facts: [["şifre", "hassas", "kişisel", "kimlik bilgi"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "elektronik ortamlarda ele geçirilmesini amaçlayan saldırı türüdür"}
       - {doc: btk-cybercrime-report-2022, text: "hassas bilgilerini girmelerini sağlamayı amaçlayan saldırılardır"}
   - id: d02
     split: dev
     question: FAST hangi saatlerde kullanılabilir?
+    expected_facts: [["7/24", "7 gün 24 saat"]]
     evidence:
       - {doc: tcmb-fast-faq, text: "FAST, 7/24 kesintisiz çalışır"}
       - {doc: tcmb-siper-2022, text: "7 gün 24 saat, ucuz, hızlı ve kolay"}
   - id: d03
     split: dev
     question: Keylogger ne işe yarar?
+    expected_facts: [["klavye", "tuş"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "klavye vuruşlarını anlık olarak kopyalayabilen"}
       - {doc: btk-cybercrime-report-2022, text: "Kullanıcının klavye kullanarak girdiği bilgileri yakalayıp"}
   - id: d04
     split: dev
     question: BDDK vatandaşlara kredi verir mi?
+    expected_facts: [["kredi veren bir kurum değil", "vermez", "vermemekte", "hayır"]]
     evidence:
       - {doc: bddk-fake-websites-2020, text: "BDDK kredi veren bir kurum değildir"}
   - id: d05
     split: dev
     question: Yanlış kişiye FAST ile para gönderdim, Merkez Bankası parayı iade eder mi?
+    expected_facts: [["herhangi bir rolü", "hayır", "iade etmez"], ["finansal kuruluş", "bankanız"]]
     evidence:
       - {doc: tcmb-fast-faq, text: "TCMB'nin iade işlemlerinde herhangi bir rolü bulunmamaktadır"}
   - id: d06
     split: dev
     question: Bankalar siber tehditler için nasıl bir irtibat görevlisi atamak zorunda?
+    expected_facts: [["7/24"]]
     evidence:
       - {doc: bddk-electronic-banking-regulation-2020, text: "7/24 irtibat kurulabilecek bir irtibat görevlisi"}
   - id: d07
@@ -63,70 +72,196 @@ questions:
     split: dev
     question: Çalınan telefonumun IMEI kaydını nasıl kapattırırım?
     evidence: []
+  - id: d13
+    split: dev
+    question: Dinamik karekod ile statik karekod arasındaki fark nedir?
+    expected_facts: [["tek kullanımlık", "işleme özel"], ["birden fazla", "içeriği sabit"]]
+    evidence:
+      - {doc: tcmb-fast-faq, text: "tek kullanımlık olan karekoddur"}
+  - id: d14
+    split: dev
+    question: Araç alım satımı için başlattığım güvenli ödemeyi hangi ana kadar iptal edebilirim?
+    expected_facts: [["tescil"]]
+    evidence:
+      - {doc: tcmb-fast-faq, text: "Noterde tescil işlemi gerçekleşene kadar"}
+  - id: d15
+    split: dev
+    question: FAST ile dolar veya euro gönderebilir miyim?
+    expected_facts: [["Türk lirası", "yalnızca TL"]]
+    evidence:
+      - {doc: tcmb-fast-faq, text: "yalnızca Türk lirası ödeme işlemleri"}
+  - id: d16
+    split: dev
+    question: FAST Sistemi ilk olarak ne zaman hizmete sunuldu?
+    expected_facts: [["Aralık 2020"]]
+    evidence:
+      - {doc: tcmb-siper-2022, text: "Aralık 2020 itibariyle hizmete sunulmuştur"}
+  - id: d17
+    split: dev
+    question: Ödeme İste hizmetini hangi kuruluş işletiyor?
+    expected_facts: [["BKM", "Bankalararası Kart Merkezi"]]
+    evidence:
+      - {doc: tcmb-fast-faq, text: "BKM tarafından işletilen bir katman servistir"}
+  - id: d18
+    split: dev
+    question: Türkiye'de bankalar mobil uygulama hizmeti vermeye hangi yıl başladı?
+    expected_facts: [["2010"]]
+    evidence:
+      - {doc: tbb-fraud-guide-2022, text: "2010 yılından itibaren mobil uygulama hizmeti"}
+  - id: d19
+    split: dev
+    question: Bankalar birincil sistemlerini yurt dışında bulundurabilir mi?
+    expected_facts: [["yurt içinde", "hayır"]]
+    evidence:
+      - {doc: bddk-electronic-banking-regulation-2020, text: "ikincil sistemlerini yurt içinde bulundurmaları zorunludur"}
+  - id: d20
+    split: dev
+    question: Bilgi varlıklarına erişim yetkisi olan kullanıcılar ne sıklıkla gözden geçirilir?
+    expected_facts: [["yılda en az bir"]]
+    evidence:
+      - {doc: bddk-electronic-banking-regulation-2020, text: "yılda en az bir defa gözden geçirilir"}
+  - id: d21
+    split: dev
+    question: Truva atlarını bilişim virüslerinden ayıran özellikler nelerdir?
+    expected_facts: [["kendi kendi", "çoğal"], ["zararsız"]]
+    evidence:
+      - {doc: btk-cybercrime-report-2022, text: "kendi kendilerine çoğalma özelliklerinin olmaması"}
+  - id: d22
+    split: dev
+    question: Başkası hesabına işlem yaptığını bildirmeyen kişiye hangi ceza öngörülüyor?
+    expected_facts: [["altı aydan bir yıla"], ["beş bin gün"]]
+    evidence:
+      - {doc: masak-rented-accounts-guide-2026, text: "altı aydan bir yıla kadar hapis"}
+  - id: d23
+    split: dev
+    question: Güvenilir bir internet sitesinde hangi bilgiler bulunmalıdır?
+    expected_facts: [["hakkında"], ["iletişim"]]
+    evidence:
+      - {doc: guvenliweb-internet-fraud, text: "özenle hazırlanmış “Hakkında” ve “İletişim” bilgisinin"}
+  - id: d24
+    split: dev
+    question: Kripto varlık platformlarında ilk çekim işlemi en az kaç saat sonra yapılabilir?
+    expected_facts: [["72 saat"]]
+    evidence:
+      - {doc: masak-rented-accounts-guide-2026, text: "en az 72 saat sonra"}
+
+  # Close to the topic of a document, but the document does not say it.
+  - id: d25
+    split: dev
+    question: SİPER üzerinden haberleşmeye başlayan ilk dört bankanın adları nelerdir?
+    evidence: []
+  - id: d26
+    split: dev
+    question: Sosyal Mühendislik Dolandırıcılığını Önleme Çalıştayı'na toplam kaç kişi katıldı?
+    evidence: []
+  - id: d27
+    split: dev
+    question: Güvenli Ödeme İşlemi için noter ne kadar ücret alıyor?
+    evidence: []
+  - id: d28
+    split: dev
+    question: Mobil bankacılık uygulamasının PIN'i en az kaç haneli olmalıdır?
+    evidence: []
+  - id: d29
+    split: dev
+    question: Banka müşterileri internet bankacılığı şifresini kaç ayda bir değiştirmek zorundadır?
+    evidence: []
+  - id: d30
+    split: dev
+    question: MASAK'a 2025 yılında kiralık hesaplarla ilgili kaç şüpheli işlem bildirimi yapıldı?
+    evidence: []
+  - id: d31
+    split: dev
+    question: Kiralık hesap sahiplerine hesaplarını kullandırmaları karşılığında ayda ortalama kaç lira ödeniyor?
+    evidence: []
+  - id: d32
+    split: dev
+    question: Sesli kimlik avı saldırılarında bir mağdur ortalama kaç lira kaybediyor?
+    evidence: []
+  - id: d33
+    split: dev
+    question: FAST ile bir günde en fazla kaç ayrı işlem yapabilirim?
+    evidence: []
+  - id: d34
+    split: dev
+    question: BDDK'nın sitesini taklit eden sahte adresi kuran kişiler yakalandı mı?
+    evidence: []
 
   # --------------------------------------------------- test, answerable
   - id: t01
     split: test
     question: Sosyal mühendisliğin temelinde ne yatar?
+    expected_facts: [["kandır", "hile", "aldat", "yapmayacakları şeyleri"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "Sosyal mühendisliğin temeli kandırmaya dayanır"}
       - {doc: btk-cybercrime-report-2022, text: "normal şartlarda insanların tanımadıkları biri için yapmayacakları şeyleri yapmalarını sağlama sanatıdır"}
   - id: t02
     split: test
     question: Türkiye'de sosyal mühendislikle yapılan ilk dolandırıcılık türü neydi ve hangi yıllarda ortaya çıktı?
+    expected_facts: [["kontör"], ["2007"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "ilk olarak 2007 yıllarında kontör/TL yükleme dolandırıcılığı"}
       - {doc: tbb-fraud-guide-2022, text: "ilk dolandırıcılık eylemi kontör"}
   - id: t03
     split: test
     question: Dolandırıcılar kendilerini polis ya da jandarma olarak tanıtıp insanları nasıl korkutuyor?
+    expected_facts: [["terör"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "emniyet, jandarma gibi resmî kurumlar adına arayarak"}
   - id: t04
     split: test
     question: Telefonla ikna saldırılarından korunmanın en etkili yolu nedir?
+    expected_facts: [["şifre", "parola"], ["paylaş"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "en etkili yöntemi üçüncü kişilerle şifre/parola bilgileri paylaşılmamasıdır"}
       - {doc: tbb-fraud-guide-2022, text: "en etkili yöntemi şifre ve parolaların üçüncü kişilerle paylaşılmamasıdır"}
   - id: t05
     split: test
     question: Şifremi sahte bir banka sitesine girdiğimi fark ettim, ilk olarak ne yapmalıyım?
+    expected_facts: [["değiştir"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "vakit kaybetmeden şifrenizi değiştiriniz"}
   - id: t06
     split: test
     question: Telefonuma zararlı yazılım bulaştıysa hangi adımları izlemeliyim?
+    expected_facts: [["internet"], ["SIM kart", "SİM kart"], ["fabrika ayar", "yetkili bir servis", "yetkili servis"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "Mobil cihazınızda bulunan SIM kartı çıkartınız"}
       - {doc: tbb-fraud-guide-2022, text: "Çok hızlı bir şekilde mobil cihazınızın internet erişimini engelleyiniz"}
   - id: t07
     split: test
     question: Cep telefonunda zararlı yazılım olduğunu gösteren belirtiler nelerdir?
+    expected_facts: [["pil", "batarya"], ["yavaşla", "donma", "ısınma"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "İşlem yapılmamasına rağmen pilde hızlı azalma"}
   - id: t08
     split: test
     question: Arkadaşımın sosyal medya hesabından benden para istendi, ne yapmalıyım?
+    expected_facts: [["farklı bir kanal", "farklı kanal", "başka bir kanal", "başka kanal"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "mutlaka ilgili kişi ile farklı bir kanaldan iletişime geçilerek"}
   - id: t09
     split: test
     question: Dolandırıcılar ele geçirdikleri hesaptan parayı çekmek için üçüncü kişileri nasıl buluyor?
+    expected_facts: [["iş ilan"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "internet üzerinden sahte iş ilanları yoluyla bulunduğu"}
   - id: t10
     split: test
     question: Bir web sitesinde kilit simgesi yani SSL sertifikası olması sitenin güvenli olduğu anlamına gelir mi?
+    expected_facts: [["anlamına gelmez", "anlamına gelmemekte", "garanti etmez", "yeterli değil", "hayır"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "SSL tek başına web sitesinin tamamen güvenliği olduğu anlamına gelmez"}
   - id: t11
     split: test
     question: Sahte alan adı nedir, örnek verir misin?
+    expected_facts: [["benzer", "taklit"], ["www.xxbant", "xxbant"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "Kurumların web site adreslerine benzer şekilde oluşturulmuş alan adlarının"}
   - id: t12
     split: test
     question: Uzaktan erişim uygulaması ile yapılan dolandırıcılık nasıl gerçekleşiyor?
+    expected_facts: [["uygulama"], ["banka hesap", "mobil bankacılı", "hesaplarına eriş"]]
     evidence:
       - {doc: tbb-fraud-guide-2022, text: "cihazında bulunan uzaktan erişim uygulamasını aktif ettirerek"}
       - {doc: tbb-fraud-guide-2022, text: "müşteri cihazlarına dolandırıcı kişilerce uzaktan kontrol edebilmek için"}
@@ -134,126 +269,150 @@ questions:
   - id: t13
     split: test
     question: Vishing ne demektir?
+    expected_facts: [["ses"], ["kimlik avı", "oltalama"]]
     evidence:
       - {doc: guvenliweb-vishing, text: "ses + kimlik avı olarak tanımlanmaktadır"}
   - id: t14
     split: test
     question: Bankadan aradığını söyleyen birine karşı geri arama yaparken hangi numarayı kullanmalıyım?
+    expected_facts: [["iddia eden", "iddia ettiği", "resmi", "resmî", "bankanın kendi", "ilgili banka"]]
     evidence:
       - {doc: guvenliweb-vishing, text: "kişiyi aradığını iddia eden yerin telefon numarasına ulaşılmalı"}
   - id: t15
     split: test
     question: Deepfake teknolojisi sesli dolandırıcılıkta nasıl kullanılabilir?
+    expected_facts: [["taklit", "kimliğine bürün"]]
     evidence:
       - {doc: guvenliweb-vishing, text: "yapay zekâ ve deepfake teknolojileri ile birlikte"}
   - id: t16
     split: test
     question: BDDK'nın 2023 uyarısında dolandırıcılar hangi numaradan arıyormuş gibi görünüyordu?
+    expected_facts: [["02122145000", "0212 214 50 00", "0212 214 5000"]]
     evidence:
       - {doc: bddk-caller-id-spoofing-2023, text: "Santral numarası 02122145000"}
   - id: t17
     split: test
     question: Emeklileri promosyon vaadiyle arayan dolandırıcılar hangi bahaneleri kullanıyor?
+    expected_facts: [["iade", "para iade"], ["hesaplarında sorun", "hesabında sorun", "sorun"], ["güncelle"]]
     evidence:
       - {doc: bddk-pension-promotion-2017, text: "promosyon vereceklerini, para iadesi yapacaklarını"}
   - id: t18
     split: test
     question: Sadece kimlik kartımdaki bilgilerle internet bankacılığından işlem yapılabilir mi?
+    expected_facts: [["mümkün değil", "mümkün olmamakta", "bulunmamakta", "yapılamaz", "hayır"]]
     evidence:
       - {doc: bddk-identity-leak-2016, text: "sadece müşterinin kimlik kartında yer alan bilgiler kullanılarak müşteri aleyhine"}
       - {doc: bddk-identity-leak-2016, text: "sadece müşterilerin kimlik kartlarında yer alan bilgiler kullanılarak bu mekanizmanın aşılması"}
   - id: t19
     split: test
     question: BDDK'nın internet sitesini taklit eden sahte adres hangisiydi?
+    expected_facts: [["www.bankacilikduzenleme.com", "bankacilikduzenleme.com"]]
     evidence:
       - {doc: bddk-website-fraud-2011, text: "bankacilikduzenleme.com"}
   - id: t20
     split: test
     question: Sosyal medyadaki sahte banka reklamları kullanıcılardan hangi bilgileri istiyor?
+    expected_facts: [["cep telefon", "telefon"], ["hesap numara"], ["parola", "kullanıcı parola", "şifre"], ["kredi kartı numara"]]
     evidence:
       - {doc: bddk-social-media-ads-2019, text: "isim, cep telefonu, hesap numarası, kullanıcı parolası"}
   - id: t21
     split: test
     question: SİPER nedir ve ne işe yarar?
+    expected_facts: [["bilgi paylaş", "bilgi ve belge", "bilgi aktar"], ["yasadışı", "yasa dışı", "dolandırıcılık"]]
     evidence:
       - {doc: tcmb-siper-2022, text: "çok hızlı bilgi ve belge aktarımı sağlayan"}
       - {doc: tcmb-siper-2022, text: "para transferini başlatan kurum ile alıcı kurum arasında"}
   - id: t22
     split: test
     question: SİPER hangi kurumla birlikte geliştirildi?
+    expected_facts: [["BKM", "Bankalararası Kart Merkezi"]]
     evidence:
       - {doc: tcmb-siper-2022, text: "Bankalararası Kart Merkezi (BKM) iş birliğiyle"}
   - id: t23
     split: test
     question: FAST Güvenli Ödeme İşlemi ne zaman kullanıma açıldı?
+    expected_facts: [["31 Mayıs 2024"]]
     evidence:
       - {doc: tcmb-fast-secure-payment-2024, text: "31 Mayıs 2024 tarihi itibarıyla kullanıma açılmıştır"}
   - id: t24
     split: test
     question: İkinci el araç alırken paranın satıcıya tescilden önce geçmemesini sağlayan ödeme yöntemi nedir?
+    expected_facts: [["Güvenli Ödeme"]]
     evidence:
       - {doc: tcmb-fast-secure-payment-2024, text: "onay/tescil işlemi tamamlanmadan bedelin karşı tarafa aktarılmayacağı"}
       - {doc: tcmb-fast-secure-payment-2024, text: "öncelikli olarak 2. el araç alım-satım işlemleri"}
   - id: t25
     split: test
     question: FAST ile tek seferde en fazla ne kadar para gönderebilirim?
+    expected_facts: [["300.000", "300 bin"]]
     evidence:
       - {doc: tcmb-fast-faq, text: "FAST işlem tutar limiti (para transferleri"}
   - id: t26
     split: test
     question: Kolay adres olarak hangi bilgiler kullanılabilir?
+    expected_facts: [["telefon", "cep telefon"], ["e-posta"], ["TCKN", "kimlik numara"], ["VKN", "vergi"], ["pasaport"]]
     evidence:
       - {doc: tcmb-fast-faq, text: "Cep telefonu, e-posta, TCKN, VKN ve pasaport numaraları"}
       - {doc: tcmb-fast-faq, text: "telefon numarası, e-posta adresi gibi kolay hatırlanabilen"}
   - id: t27
     split: test
     question: Bana gelen Ödeme İste talebini kabul etmek zorunda mıyım?
+    expected_facts: [["redde", "zorunda değil"]]
     evidence:
       - {doc: tcmb-fast-faq, text: "Ödeme İste talebini kabul edebilir ya da reddedebilir"}
   - id: t28
     split: test
     question: Kiralık hesap için en çok kimler hedef alınıyor?
+    expected_facts: [["öğrenci"], ["işsiz"], ["düşük gelir"]]
     evidence:
       - {doc: masak-rented-accounts-guide-2026, text: "Öğrenciler, işsizler, düşük gelirli kişiler"}
   - id: t29
     split: test
     question: Hesabımı kiraya vermem için bana hangi yollarla ulaşabilirler?
+    expected_facts: [["sosyal medya"], ["telegram", "facebook", "mesajlaşma"], ["arkadaş", "akraba", "aracı"]]
     evidence:
       - {doc: masak-rented-accounts-guide-2026, text: "Sosyal medya grupları (Telegram, Facebook vb.)"}
       - {doc: masak-rented-accounts-guide-2026, text: "sosyal medya ve mesajlaşma uygulamaları üzerinden de gerçekleştirilebilmektedir"}
   - id: t30
     split: test
     question: Kiralık hesaplarda rotasyon yöntemi ne amaçla kullanılıyor?
+    expected_facts: [["süreklili"], ["yoğunlu"]]
     evidence:
       - {doc: masak-rented-accounts-guide-2026, text: "Bu rotasyon yöntemi, yasa dışı ödeme altyapılarının sürekliliğini sağlamaya"}
   - id: t31
     split: test
     question: Paravan şirket kullanımında en çok hangi şirket türü tercih ediliyor?
+    expected_facts: [["limited"]]
     evidence:
       - {doc: masak-rented-accounts-guide-2026, text: "özellikle limited şirketlerin kullanımı öne çıkmaktadır"}
   - id: t32
     split: test
     question: SIM kartını değiştiren müşteriye banka kaç gün boyunca SMS şifresiyle doğrulama yapamaz?
+    expected_facts: [["90 gün"]]
     evidence:
       - {doc: bddk-electronic-banking-regulation-2020, text: "değişikliğin yapıldığı tarihten itibaren 90 gün boyunca"}
   - id: t33
     split: test
     question: Mobil bankacılığı aktif olan müşteriye banka SMS ile doğrulama kodu gönderebilir mi?
+    expected_facts: [["gönderemez", "gönderilemez", "hayır"]]
     evidence:
       - {doc: bddk-electronic-banking-regulation-2020, text: "hiçbir şekilde SMS ile OTP ya da doğrulama kodu gönderemez"}
   - id: t34
     split: test
     question: Banka kimlik doğrulamada anne kızlık soyadını kullanabilir mi?
+    expected_facts: [["kullanılamaz", "kullanamaz", "hayır"]]
     evidence:
       - {doc: bddk-electronic-banking-regulation-2020, text: "anne kızlık soyadı, elektronik bankacılık hizmetlerinin sunulması esnasında hiçbir aşamada"}
   - id: t35
     split: test
     question: Fidye yazılımı saldırganları ödemeyi genellikle nasıl istiyor?
+    expected_facts: [["bitcoin", "kripto"]]
     evidence:
       - {doc: btk-cybercrime-report-2022, text: "Bitcoin ve türevi kripto paralar olarak anonim bir hesaba aktarılmasını"}
   - id: t36
     split: test
     question: Botnet nedir?
+    expected_facts: [["zombi", "köle bilgisayar", "bot bilgisayar"]]
     evidence:
       - {doc: btk-cybercrime-report-2022, text: "Botnet tanımlaması, bot bilgisayarlar, zombi bilgisayarlar"}
 
@@ -313,4 +472,46 @@ questions:
   - id: u14
     split: test
     question: Kripto para borsalarının komisyon oranları yüzde kaçtır?
+    evidence: []
+
+  # Close to the topic of a document, but the document does not say it.
+  - id: u15
+    split: test
+    question: BDDK 2020 yılında kaç sahte internet sitesine erişimin engellenmesini sağladı?
+    evidence: []
+  - id: u16
+    split: test
+    question: Emeklilere ödenen banka promosyonu en fazla kaç liradır?
+    evidence: []
+  - id: u17
+    split: test
+    question: SİPER bir işlemi riskli saymak için hangi puan eşiğini kullanıyor?
+    evidence: []
+  - id: u18
+    split: test
+    question: FAST sistemine şu anda kaç finansal kuruluş üyedir?
+    evidence: []
+  - id: u19
+    split: test
+    question: Uzaktan erişim uygulamasıyla dolandırılan kişilerin yüzde kaçı parasını geri alabildi?
+    evidence: []
+  - id: u20
+    split: test
+    question: Tuş kaydedici yazılımları bulan en iyi ücretsiz antivirüs programı hangisidir?
+    evidence: []
+  - id: u21
+    split: test
+    question: Kiralık hesap ağlarında bir organizasyon ortalama kaç hesap kullanıyor?
+    evidence: []
+  - id: u22
+    split: test
+    question: Fidye ödeyen kurumların yüzde kaçı dosyalarını geri alabildi?
+    evidence: []
+  - id: u23
+    split: test
+    question: Deepfake ile taklit edilen bir sesi ayırt eden mobil uygulamanın adı nedir?
+    evidence: []
+  - id: u24
+    split: test
+    question: Ödeme İste talebini reddedersem bankam benden kaç lira ücret keser?
     evidence: []

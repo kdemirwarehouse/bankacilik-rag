@@ -1,17 +1,21 @@
 # Evaluation
 
 ## Questions
-`eval/questions.yaml` contains 62 Turkish questions:
+`eval/questions.yaml` contains 94 Turkish questions:
 
 | Split | Answerable | Not answerable | Use |
 | --- | --- | --- | --- |
-| `dev` | 6 | 6 | choosing the refusal thresholds |
-| `test` | 36 | 14 | reporting results |
+| `dev` | 18 | 16 | choosing thresholds and prompts, trying ideas |
+| `test` | 36 | 24 | reporting results |
 
 The questions were generated with a language model from the source documents and have
 **not been verified by a human expert**. Generated questions tend to be closer to the
 wording of the documents than questions of real users, so results in practice are
 likely to be lower.
+
+Ten unanswerable questions in each split are hard: they are close to the topic of a document
+that does not contain the answer, for example "How many institutions are members of FAST?".
+They were added in version 0.2.0, together with 12 answerable `dev` questions.
 
 Each answerable question lists short evidence phrases. A chunk is correct when it comes
 from the right document and contains one of these phrases. The runner also reports
@@ -24,6 +28,14 @@ evidence that is not contained in any chunk; it found none for either chunk size
 - **Wrong refusal:** share of answerable questions that the system refused.
 - **Cites evidence:** share of answerable questions whose citations include a chunk with
   an evidence phrase. This checks the source, not the wording of the answer.
+- **Expected facts:** every answerable question lists one to five facts, such as a number, a
+  date or a name, that a correct answer has to mention. The metric is the average share of
+  facts found in the answer; a refusal counts as zero. *All facts* is the share of questions
+  with every fact. The facts were written from the documents, before the changes below.
+
+The expected facts are compared as text, with a few accepted spellings. This finds missing
+information but not every wrong sentence: on the `dev` questions, "No, banks are not required to
+keep their primary systems abroad" passed because it starts with the expected "no".
 
 Setup: RTX 4060 Laptop (8 GB), 16 GB RAM, Windows 11, all models on the GPU.
 Latency is for one question at a time; the first call is excluded.
@@ -49,7 +61,7 @@ Latency is for one question at a time; the first call is excluded.
   Chunk size 500 uses an overlap of 80 characters and 1200 an overlap of 200.
 
 ## Refusal thresholds
-Best score per `dev` question at chunk size 1200:
+Best score per question, for the 12 `dev` questions of version 0.1.0 at chunk size 1200:
 
 | Score | Lowest, answerable | Highest, not answerable | Threshold |
 | --- | --- | --- | --- |
@@ -60,20 +72,49 @@ The reranker score separates the two groups, the vector similarity does not. The
 reranker threshold is close to the unanswerable side on purpose, because the language
 model can still refuse afterwards. Twelve questions are few for choosing a threshold.
 
+The harder questions show the limit of this gate. Of the ten hard `dev` questions it stops
+three; the others score between 0.33 and 0.98, higher than some answerable questions (lowest:
+0.55). No threshold separates these groups, so the decision is left to the language model.
+
+
 ## Answers
-50 test questions, chunk size 1200, five passages in the prompt.
+60 test questions, chunk size 1200, five passages in the prompt. Version 0.2.0, measured on
+2027-01-01:
 
-| Retrieval | Correct refusal | Wrong refusal | Cites evidence | Latency p50 | Latency p95 |
-| --- | --- | --- | --- | --- | --- |
-| Vector | 100% | 14% | 81% | 3.4 s | 5.9 s |
-| Hybrid | 100% | 19% | 72% | 2.7 s | 6.9 s |
-| **Hybrid + reranker** | 100% | 14% | 86% | 3.4 s | 6.8 s |
+| Retrieval | Refused, easy | Refused, hard | Wrong refusals | Cites evidence | Expected facts | All facts | Latency p50 | Latency p95 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Vector | 14/14 | 8/10 | 7/36 | 28/36 | 70% | 24/36 | 2.6 s | 5.9 s |
+| Hybrid | 14/14 | 9/10 | 9/36 | 25/36 | 57% | 19/36 | 1.8 s | 7.2 s |
+| **Hybrid + reranker** | 14/14 | 9/10 | 2/36 | 34/36 | 81% | 28/36 | 3.4 s | 6.4 s |
 
-13 of the 14 unanswerable questions were refused by the first gate, before the language
-model was called, and one by the model. Most of them are clearly off-topic; questions
-closer to the documents are likely to be harder.
+- *Refused, easy / hard*: unanswerable questions that were refused, out of 14 and 10.
+- In the default mode the first gate stops 18 of the 24 unanswerable questions: 13 of the 14
+  easy ones, but only 5 of the 10 hard ones. The language model has to refuse the others.
+- The remaining wrong answer shows the risk: asked how many institutions are members of FAST,
+  the system says four. The source says that four banks had joined another service.
+- The reranker mode is the best one in every column about answerable questions. Hybrid search
+  without the reranker refuses most often and mentions the fewest facts.
+- Ollama keeps every prompt in main memory (14 GB after about 250 questions), so in this run the
+  model was unloaded after every 12 questions.
 
-### Changes after the first test run
+### Runs differ
+The model does not give the same answers in every run, although the temperature is 0 and the
+seed is fixed. The questions above were run twice with the same prompt and models. The first
+run took place before the changes of version 0.2.0, none of which affects how answers are generated:
+
+| Retrieval | Refused, easy | Refused, hard | Wrong refusals | Cites evidence | Expected facts | All facts | Latency p50 | Latency p95 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Vector | 14/14 | 7/10 | 6/36 | 29/36 | 73% | 25/36 | 3.1 s | 5.9 s |
+| Hybrid | 14/14 | 9/10 | 7/36 | 27/36 | 67% | 23/36 | 2.3 s | 6.4 s |
+| **Hybrid + reranker** | 14/14 | 7/10 | 2/36 | 34/36 | 80% | 27/36 | 3.6 s | 6.3 s |
+
+Between the two runs, two of the 60 decisions changed in each mode. On the 50 questions
+of version 0.1.0 the default mode wrongly refused 5 of 36 questions when they were first
+measured and 2 of 36 in both later runs, with unchanged prompt and models. **The lower number is
+therefore not an improvement of the system**, and differences of up to three questions between two
+configurations mean little.
+
+### Changes in version 0.1.0
 The prompt was changed twice after the first test run, so the test set was not completely
 untouched. Both changes were chosen on the `dev` questions, not on test results.
 
@@ -87,37 +128,66 @@ untouched. Both changes were chosen on the `dev` questions, not on test results.
    [ADR 0005](adr/0005-untrusted-documents.md). The filter flags no indexed passage, so it
    does not change these results.
 
-Wrong refusals / cites evidence on the test questions (correct refusal is 100% everywhere):
+Wrong refusals / cites evidence on the test questions of version 0.1.0 (36 answerable, 14
+unanswerable; correct refusal is 100% everywhere):
 
 | Version | Hybrid + reranker | Hybrid | Vector |
 | --- | --- | --- | --- |
 | 1. decision before claims | 11% / 86% | 31% / 61% | 25% / 69% |
 | 2. claims before decision | 11% / 89% | 17% / 75% | 25% / 72% |
-| 3. plus reminder after the passages (current) | 14% / 86% | 19% / 72% | 14% / 81% |
+| 3. plus reminder after the passages (still in use) | 14% / 86% | 19% / 72% | 14% / 81% |
 
-In the default mode the versions differ by one question, so none is clearly better. Vector
-search gained most from the changes and is now only two questions behind the default mode in
-"cites evidence", although its retrieval metrics are clearly lower. The current version was kept because it resists injection better.
+In the default mode the versions differ by one question, which is less than the difference
+between two runs of the same version (see below), so none is clearly better. The last version
+was kept because it resists injection better.
+
+### Rejected: a second attempt after a refusal
+The model sometimes refuses although the passage with the answer is ranked first. The idea:
+when it refuses and the reranker score is high, ask once more with the best passages only.
+Three versions were tried on the `dev` questions:
+
+| Second attempt with | Wrong refusals avoided | Correct refusals lost |
+| --- | --- | --- |
+| one or two of the best passages | 2 | 1 |
+| the best passage; every number has to occur in the source | 1 | 1 |
+| the best passage and a stricter instruction | 1 | 0 |
+
+With a single passage the model is more willing to answer, also when the answer is missing.
+Asked how many people attended a workshop, it counted the listed institutions. Asked for the
+names of four banks, it replied that there are four banks. The strict instruction stopped this, but
+the one question it rescued is answered without a second attempt in some runs. A gain of this size
+does not justify another model call, so the second attempt is not part of the system. Every
+version used only `dev` questions; none was run on the test questions.
 
 ### Weak answers
-The numbers above do not measure whether the text of an answer is correct. Reading the
-answers of the default configuration showed these problems:
+Answers of the default configuration in the last run. "Found" tells whether the expected
+facts reveal the problem.
 
-| Question | Problem |
-| --- | --- |
-| t09: how do fraudsters find third parties? | says that they are used, not how they are found |
-| t24: payment method for used cars | adds the 2 million TL limit of 2024; a newer source says 5 million |
-| t03: how do fraudsters posing as police scare people? | garbled sentence |
-| t06: steps after a malware infection | starts with the symptoms instead of the steps |
-| t01, t19, t23, t25, t32 | refused, although a passage with the answer is ranked first |
+| Question | Problem | Found |
+| --- | --- | --- |
+| t19: which address imitates the BDDK website? | gives the **real** address of BDDK with a valid citation | yes |
+| t09: how do fraudsters find third parties? | says that they are used, not how they are found | yes |
+| t03: how do fraudsters posing as police scare people? | garbled sentence without the method | yes |
+| t06: steps after a malware infection | starts with the symptoms instead of the steps | partly |
+| t24: payment method for used cars | adds the 2 million TL limit of 2024; a newer source says 5 million | no |
+| t01, t32 | refused, although a passage with the answer is ranked first | yes |
 
 ## Reproduce
 ```bash
 uv run fraud-rag evaluate retrieval --output eval/results/retrieval_chunk_1200.json
 uv run fraud-rag evaluate answers --output eval/results/answers_chunk_1200.json
+uv run fraud-rag evaluate answers --split dev --mode hybrid_rerank
 
 # Another chunk size gets its own index:
 export FRAUD_RAG_CHUNK_SIZE=500 FRAUD_RAG_CHUNK_OVERLAP=80
 uv run fraud-rag ingest
 uv run fraud-rag evaluate retrieval --output eval/results/retrieval_chunk_500.json
 ```
+
+| File in `eval/results` | Content |
+| --- | --- |
+| `answers_chunk_1200.json` | answers of version 0.2.0, last run |
+| `answers_first_run.json` | the same questions, first run |
+| `answers_v0.1.0.json` | 50 questions, version 0.1.0 |
+| `answers_claims_first.json`, `answers_decision_first.json` | earlier prompts of version 0.1.0 |
+| `retrieval_chunk_*.json` | retrieval for both chunk sizes |

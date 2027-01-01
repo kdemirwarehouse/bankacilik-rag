@@ -28,6 +28,24 @@ def test_dataset_is_large_enough_and_ids_are_unique() -> None:
     assert len(ids) == len(set(ids))
 
 
+def test_every_answerable_question_has_expected_facts() -> None:
+    questions = load_questions(DATASET, "dev") + load_questions(DATASET, "test")
+    assert all(bool(question.expected_facts) == question.answerable for question in questions)
+
+
+def test_fact_coverage_counts_the_facts_in_an_answer() -> None:
+    question = EvaluationQuestion(
+        id="a",
+        split="dev",
+        question="Soru?",
+        evidence=[],
+        expected_facts=[["BKM", "Bankalararası Kart Merkezi"], ["90 gün"]],
+    )
+    assert question.fact_coverage("BANKALARARASI  KART MERKEZİ ile, 90 günden sonra.") == 1
+    assert question.fact_coverage("BKM'nin servisi, 190 gün.") == 0.5
+    assert question.fact_coverage("Başka bir cevap.") == 0
+
+
 def test_evaluation_runs_on_the_pipeline(pipeline: RagPipeline) -> None:
     questions = [
         EvaluationQuestion(
@@ -35,6 +53,7 @@ def test_evaluation_runs_on_the_pipeline(pipeline: RagPipeline) -> None:
             split="test",
             question="Oltalama dolandırıcılık yöntemi",
             evidence=[Evidence(doc="phishing", text="SAHTE  e-posta ve SMS")],
+            expected_facts=[["bir iddia"], ["SMS"]],
         ),
         EvaluationQuestion(id="b", split="test", question="Mercimek çorbası", evidence=[]),
     ]
@@ -46,4 +65,5 @@ def test_evaluation_runs_on_the_pipeline(pipeline: RagPipeline) -> None:
     assert summary["correct_refusal"] == 1
     assert summary["wrong_refusal"] == 0
     assert summary["cites_evidence"] == 1
+    assert (summary["fact_coverage"], summary["all_facts"]) == (0.5, 0)
     assert to_markdown([summary]).startswith("| answerable |")

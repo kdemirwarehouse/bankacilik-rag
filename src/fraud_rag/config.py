@@ -53,6 +53,9 @@ class Settings(BaseSettings):
     min_rerank_score: float = Field(default=0.2, ge=0, le=1)
     min_vector_score: float = Field(default=0.6, ge=0, le=1)
 
+    # An answer gets a note when even its newest source is older than this.
+    max_source_age_years: int = Field(default=5, ge=1)
+
     # API
     host: str = "127.0.0.1"
     port: int = 8000

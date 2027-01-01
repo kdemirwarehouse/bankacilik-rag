@@ -5,7 +5,11 @@ from langchain_core.documents import Document
 from langchain_core.exceptions import OutputParserException
 from langchain_core.language_models.fake_chat_models import FakeListChatModel
 
-from fraud_rag.generation.citations import build_citations, keep_supported_claims, render_answer
+from fraud_rag.generation.citations import (
+    build_citations,
+    keep_supported_claims,
+    render_answer,
+)
 from fraud_rag.generation.generator import ChainAnswerGenerator
 from fraud_rag.generation.prompt import format_passages
 from fraud_rag.generation.safety import contains_injection, remove_suspicious_passages

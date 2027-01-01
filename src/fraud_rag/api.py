@@ -15,6 +15,7 @@ from ollama import ResponseError
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from fraud_rag import __version__
 from fraud_rag.config import Settings, get_settings
 from fraud_rag.interfaces import SearchFilter
 from fraud_rag.observability import configure_logging, request_id
@@ -77,7 +78,7 @@ def create_app(settings: Settings | None = None, pipeline: RagPipeline | None = 
         yield
         app.state.pipeline.close()
 
-    app = FastAPI(title="Banking Fraud RAG", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="Banking Fraud RAG", version=__version__, lifespan=lifespan)
     app.state.pipeline = pipeline
     # Stops other websites from reaching the local API through DNS rebinding.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
